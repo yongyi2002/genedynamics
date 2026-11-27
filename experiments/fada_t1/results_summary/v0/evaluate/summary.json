@@ -1,0 +1,156 @@
+{
+  "seeds": [
+    21500000,
+    21500001,
+    21500002,
+    21500003,
+    21500004,
+    21500005,
+    21500006,
+    21500007
+  ],
+  "modes": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "table": {
+    "nominal": {
+      "teacher (scripted, no adaptation)": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "obstacle_feedback (scripted)": {
+        "successes": 4,
+        "requested": 8,
+        "outcomes": {
+          "speed_limit": 4,
+          "success": 4
+        }
+      },
+      "FADA source student, 0 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA full, 30 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA lora, 30 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA full, 60 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA lora, 60 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA full, 120 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA lora, 120 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      }
+    },
+    "shifted": {
+      "teacher (scripted, no adaptation)": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "obstacle_feedback (scripted)": {
+        "successes": 4,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 4,
+          "success": 4
+        }
+      },
+      "FADA source student, 0 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA full, 30 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA lora, 30 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA full, 60 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA lora, 60 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA full, 120 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      },
+      "FADA lora, 120 s": {
+        "successes": 0,
+        "requested": 8,
+        "outcomes": {
+          "timeout": 8
+        }
+      }
+    }
+  }
+}

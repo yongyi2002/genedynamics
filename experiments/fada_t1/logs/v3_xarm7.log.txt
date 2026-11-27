@@ -1,0 +1,38 @@
+22:22:46 run=v3 stages=['adapt', 'evaluate', 'logs'] output=results/_local/fada_t1/v3
+22:22:52 [logs] xarm7 nominal 30s: 3 trajectories, 1500 controls
+22:23:03 [logs] xarm7 nominal 60s: 6 trajectories, 3000 controls
+22:23:25 [logs] xarm7 nominal 120s: 12 trajectories, 6000 controls
+22:23:30 [logs] xarm7 shifted 30s: 3 trajectories, 1500 controls
+22:23:42 [logs] xarm7 shifted 60s: 6 trajectories, 3000 controls
+22:24:04 [logs] xarm7 shifted 120s: 12 trajectories, 6000 controls
+22:25:07 [adapt] nominal_30s_full: 1485 windows, planner_frozen=True, 63.2s, last={'update': 1000, 'loss': 0.00013962050434201956, 'steps': 1.0, 'idm_action_loss': 0.00013962050434201956, 'idm_action_loss_unweighted': 0.00762650603428483}
+22:26:30 [adapt] nominal_30s_lora: 1485 windows, planner_frozen=True, 82.4s, last={'update': 1000, 'loss': 0.0003263936669100076, 'steps': 1.0, 'idm_action_loss': 0.0003263936669100076, 'idm_action_loss_unweighted': 0.01136570144444704}
+22:27:39 [adapt] nominal_60s_full: 2970 windows, planner_frozen=True, 68.9s, last={'update': 1000, 'loss': 0.00016062470967881382, 'steps': 1.0, 'idm_action_loss': 0.00016062470967881382, 'idm_action_loss_unweighted': 0.007939711213111877}
+22:29:06 [adapt] nominal_60s_lora: 2970 windows, planner_frozen=True, 87.5s, last={'update': 1000, 'loss': 0.00040131312562152743, 'steps': 1.0, 'idm_action_loss': 0.00040131312562152743, 'idm_action_loss_unweighted': 0.012047710828483105}
+22:30:18 [adapt] nominal_120s_full: 5940 windows, planner_frozen=True, 71.4s, last={'update': 1000, 'loss': 0.0001267983898287639, 'steps': 1.0, 'idm_action_loss': 0.0001267983898287639, 'idm_action_loss_unweighted': 0.007699036505073309}
+22:31:46 [adapt] nominal_120s_lora: 5940 windows, planner_frozen=True, 88.2s, last={'update': 1000, 'loss': 0.0004200859402772039, 'steps': 1.0, 'idm_action_loss': 0.0004200859402772039, 'idm_action_loss_unweighted': 0.011715201660990715}
+22:32:57 [adapt] shifted_30s_full: 1485 windows, planner_frozen=True, 71.0s, last={'update': 1000, 'loss': 0.0005411262973211706, 'steps': 1.0, 'idm_action_loss': 0.0005411262973211706, 'idm_action_loss_unweighted': 0.012317109853029251}
+22:34:25 [adapt] shifted_30s_lora: 1485 windows, planner_frozen=True, 88.1s, last={'update': 1000, 'loss': 0.0014230776578187943, 'steps': 1.0, 'idm_action_loss': 0.0014230776578187943, 'idm_action_loss_unweighted': 0.015355270355939865}
+22:35:37 [adapt] shifted_60s_full: 2970 windows, planner_frozen=True, 71.7s, last={'update': 1000, 'loss': 0.0005913678905926645, 'steps': 1.0, 'idm_action_loss': 0.0005913678905926645, 'idm_action_loss_unweighted': 0.012102062813937664}
+22:37:06 [adapt] shifted_60s_lora: 2970 windows, planner_frozen=True, 89.4s, last={'update': 1000, 'loss': 0.0012375065125524998, 'steps': 1.0, 'idm_action_loss': 0.0012375065125524998, 'idm_action_loss_unweighted': 0.015989869832992554}
+22:38:18 [adapt] shifted_120s_full: 5940 windows, planner_frozen=True, 72.1s, last={'update': 1000, 'loss': 0.0006268481956794858, 'steps': 1.0, 'idm_action_loss': 0.0006268481956794858, 'idm_action_loss_unweighted': 0.011921416036784649}
+22:39:47 [adapt] shifted_120s_lora: 5940 windows, planner_frozen=True, 89.2s, last={'update': 1000, 'loss': 0.001738201710395515, 'steps': 1.0, 'idm_action_loss': 0.001738201710395515, 'idm_action_loss_unweighted': 0.017360130324959755}
+22:41:15 [evaluate] xarm7 nominal  teacher (scripted, no adaptation)    0/8 {'timeout': 8}
+22:41:15 [evaluate] xarm7 nominal  obstacle_feedback (scripted)         4/8 {'speed_limit': 4, 'success': 4}
+22:41:15 [evaluate] xarm7 nominal  FADA source student, 0 s             0/8 {'timeout': 8}
+22:41:15 [evaluate] xarm7 nominal  FADA full, 30 s                      0/8 {'timeout': 8}
+22:41:15 [evaluate] xarm7 nominal  FADA lora, 30 s                      0/8 {'timeout': 8}
+22:41:15 [evaluate] xarm7 nominal  FADA full, 60 s                      0/8 {'timeout': 8}
+22:41:15 [evaluate] xarm7 nominal  FADA lora, 60 s                      0/8 {'timeout': 8}
+22:41:15 [evaluate] xarm7 nominal  FADA full, 120 s                     0/8 {'timeout': 8}
+22:41:15 [evaluate] xarm7 nominal  FADA lora, 120 s                     0/8 {'timeout': 8}
+22:42:38 [evaluate] xarm7 shifted  teacher (scripted, no adaptation)    0/8 {'timeout': 8}
+22:42:38 [evaluate] xarm7 shifted  obstacle_feedback (scripted)         4/8 {'timeout': 4, 'success': 4}
+22:42:38 [evaluate] xarm7 shifted  FADA source student, 0 s             0/8 {'timeout': 8}
+22:42:38 [evaluate] xarm7 shifted  FADA full, 30 s                      0/8 {'timeout': 8}
+22:42:38 [evaluate] xarm7 shifted  FADA lora, 30 s                      0/8 {'timeout': 8}
+22:42:38 [evaluate] xarm7 shifted  FADA full, 60 s                      0/8 {'timeout': 8}
+22:42:38 [evaluate] xarm7 shifted  FADA lora, 60 s                      0/8 {'timeout': 8}
+22:42:38 [evaluate] xarm7 shifted  FADA full, 120 s                     0/8 {'timeout': 8}
+22:42:38 [evaluate] xarm7 shifted  FADA lora, 120 s                     0/8 {'timeout': 8}
+22:42:38 done

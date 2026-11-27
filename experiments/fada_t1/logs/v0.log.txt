@@ -1,0 +1,130 @@
+21:36:27 run=v0 stages=['adapt', 'bc', 'dagger', 'evaluate', 'logs', 'source', 'teacher'] output=results/_local/fada_t1/v0
+21:36:28 [teacher] train mode0 seed21000000: {'success': 1}
+21:36:29 [teacher] train mode0 seed21000001: {'success': 1}
+21:36:30 [teacher] train mode0 seed21000002: {'success': 1}
+21:36:31 [teacher] train mode0 seed21000003: {'success': 1}
+21:36:32 [teacher] train mode0 seed21000004: {'success': 1}
+21:36:33 [teacher] train mode0 seed21000005: {'success': 1}
+21:36:34 [teacher] train mode0 seed21000006: {'success': 1}
+21:36:35 [teacher] train mode0 seed21000007: {'success': 1}
+21:36:36 [teacher] train mode0 seed21000008: {'success': 1}
+21:36:37 [teacher] train mode0 seed21000009: {'success': 1}
+21:36:37 [teacher] train mode0 seed21000010: {'success': 1}
+21:36:38 [teacher] train mode0 seed21000011: {'success': 1}
+21:36:39 [teacher] train mode1 seed21000100: {'success': 1}
+21:36:40 [teacher] train mode1 seed21000101: {'success': 1}
+21:36:41 [teacher] train mode1 seed21000102: {'success': 1}
+21:36:42 [teacher] train mode1 seed21000103: {'success': 1}
+21:36:43 [teacher] train mode1 seed21000104: {'success': 1}
+21:36:44 [teacher] train mode1 seed21000105: {'success': 1}
+21:36:45 [teacher] train mode1 seed21000106: {'success': 1}
+21:36:45 [teacher] train mode1 seed21000107: {'success': 1}
+21:36:46 [teacher] train mode1 seed21000108: {'success': 1}
+21:36:47 [teacher] train mode1 seed21000109: {'success': 1}
+21:36:48 [teacher] train mode1 seed21000110: {'success': 1}
+21:36:49 [teacher] train mode1 seed21000111: {'success': 1}
+21:36:50 [teacher] val mode0 seed21100000: {'success': 1}
+21:36:51 [teacher] val mode0 seed21100001: {'success': 1}
+21:36:52 [teacher] val mode1 seed21100100: {'success': 1}
+21:36:53 [teacher] val mode1 seed21100101: {'success': 1}
+21:36:53 [teacher] train success rate 1.00
+21:37:25 [bc] update 250/3000 idm=0.0345 planner=0.0471 (32s)
+21:37:57 [bc] update 500/3000 idm=0.0193 planner=0.0282 (64s)
+21:38:30 [bc] update 750/3000 idm=0.0121 planner=0.0188 (97s)
+21:39:02 [bc] update 1000/3000 idm=0.0082 planner=0.0110 (129s)
+21:39:34 [bc] update 1250/3000 idm=0.0077 planner=0.0103 (161s)
+21:40:06 [bc] update 1500/3000 idm=0.0080 planner=0.0110 (193s)
+21:40:39 [bc] update 1750/3000 idm=0.0073 planner=0.0109 (226s)
+21:41:11 [bc] update 2000/3000 idm=0.0049 planner=0.0076 (258s)
+21:41:43 [bc] update 2250/3000 idm=0.0070 planner=0.0108 (290s)
+21:42:16 [bc] update 2500/3000 idm=0.0042 planner=0.0072 (323s)
+21:42:48 [bc] update 2750/3000 idm=0.0047 planner=0.0074 (355s)
+21:43:20 [bc] update 3000/3000 idm=0.0037 planner=0.0057 (387s)
+21:43:24 [dagger] round 1 beta=0.50 mode0 seed21201000: 83 labels, {'timeout': 1}
+21:43:29 [dagger] round 1 beta=0.50 mode1 seed21201001: 83 labels, {'timeout': 1}
+21:43:33 [dagger] round 1 beta=0.50 mode0 seed21201002: 83 labels, {'timeout': 1}
+21:43:37 [dagger] round 1 beta=0.50 mode1 seed21201003: 82 labels, {'success': 1}
+21:43:41 [dagger] round 1 beta=0.50 mode0 seed21201004: 83 labels, {'timeout': 1}
+21:43:45 [dagger] round 1 beta=0.50 mode1 seed21201005: 83 labels, {'timeout': 1}
+21:44:16 [dagger r1] update 250/1500 idm=0.0121 planner=0.0265 (31s)
+21:44:47 [dagger r1] update 500/1500 idm=0.0100 planner=0.0232 (62s)
+21:45:18 [dagger r1] update 750/1500 idm=0.0057 planner=0.0145 (93s)
+21:45:49 [dagger r1] update 1000/1500 idm=0.0058 planner=0.0140 (124s)
+21:46:20 [dagger r1] update 1250/1500 idm=0.0048 planner=0.0126 (155s)
+21:46:51 [dagger r1] update 1500/1500 idm=0.0049 planner=0.0095 (186s)
+21:46:55 [dagger] round 2 beta=0.33 mode0 seed21202000: 83 labels, {'timeout': 1}
+21:46:59 [dagger] round 2 beta=0.33 mode1 seed21202001: 83 labels, {'timeout': 1}
+21:47:03 [dagger] round 2 beta=0.33 mode0 seed21202002: 83 labels, {'timeout': 1}
+21:47:07 [dagger] round 2 beta=0.33 mode1 seed21202003: 83 labels, {'timeout': 1}
+21:47:11 [dagger] round 2 beta=0.33 mode0 seed21202004: 83 labels, {'timeout': 1}
+21:47:15 [dagger] round 2 beta=0.33 mode1 seed21202005: 83 labels, {'timeout': 1}
+21:47:47 [dagger r2] update 250/1500 idm=0.0116 planner=0.0217 (32s)
+21:48:19 [dagger r2] update 500/1500 idm=0.0058 planner=0.0127 (64s)
+21:48:51 [dagger r2] update 750/1500 idm=0.0080 planner=0.0129 (96s)
+21:49:22 [dagger r2] update 1000/1500 idm=0.0040 planner=0.0072 (127s)
+21:49:55 [dagger r2] update 1250/1500 idm=0.0042 planner=0.0073 (160s)
+21:50:27 [dagger r2] update 1500/1500 idm=0.0046 planner=0.0088 (192s)
+21:50:31 [dagger] round 3 beta=0.17 mode0 seed21203000: 83 labels, {'timeout': 1}
+21:50:35 [dagger] round 3 beta=0.17 mode1 seed21203001: 83 labels, {'timeout': 1}
+21:50:40 [dagger] round 3 beta=0.17 mode0 seed21203002: 83 labels, {'timeout': 1}
+21:50:44 [dagger] round 3 beta=0.17 mode1 seed21203003: 83 labels, {'timeout': 1}
+21:50:48 [dagger] round 3 beta=0.17 mode0 seed21203004: 83 labels, {'timeout': 1}
+21:50:52 [dagger] round 3 beta=0.17 mode1 seed21203005: 83 labels, {'timeout': 1}
+21:51:26 [dagger r3] update 250/1500 idm=0.0080 planner=0.0266 (34s)
+21:51:59 [dagger r3] update 500/1500 idm=0.0067 planner=0.0296 (67s)
+21:52:34 [dagger r3] update 750/1500 idm=0.0043 planner=0.0161 (102s)
+21:53:06 [dagger r3] update 1000/1500 idm=0.0026 planner=0.0125 (134s)
+21:53:39 [dagger r3] update 1250/1500 idm=0.0032 planner=0.0056 (167s)
+21:54:43 [dagger r3] update 1500/1500 idm=0.0037 planner=0.0082 (231s)
+21:54:48 [dagger] round 4 beta=0.00 mode0 seed21204000: 83 labels, {'timeout': 1}
+21:54:52 [dagger] round 4 beta=0.00 mode1 seed21204001: 83 labels, {'timeout': 1}
+21:54:56 [dagger] round 4 beta=0.00 mode0 seed21204002: 83 labels, {'timeout': 1}
+21:55:00 [dagger] round 4 beta=0.00 mode1 seed21204003: 83 labels, {'timeout': 1}
+21:55:04 [dagger] round 4 beta=0.00 mode0 seed21204004: 83 labels, {'timeout': 1}
+21:55:08 [dagger] round 4 beta=0.00 mode1 seed21204005: 83 labels, {'timeout': 1}
+21:55:41 [dagger r4] update 250/1500 idm=0.0084 planner=0.0170 (32s)
+21:56:13 [dagger r4] update 500/1500 idm=0.0091 planner=0.0227 (65s)
+21:56:46 [dagger r4] update 750/1500 idm=0.0067 planner=0.0196 (97s)
+21:57:18 [dagger r4] update 1000/1500 idm=0.0049 planner=0.0171 (129s)
+21:58:01 [dagger r4] update 1250/1500 idm=0.0038 planner=0.0098 (173s)
+21:58:46 [dagger r4] update 1500/1500 idm=0.0081 planner=0.0173 (218s)
+21:59:10 [source] panda fada_student: 0/8 {'timeout': 8}
+21:59:10 [source] panda bc_only: 0/8 {'collision': 4, 'timeout': 4}
+21:59:10 [source] panda teacher: 8/8 {'success': 8}
+21:59:15 [logs] xarm7 nominal 30s: 3 trajectories, 1500 controls
+21:59:26 [logs] xarm7 nominal 60s: 6 trajectories, 3000 controls
+22:04:24 [logs] xarm7 nominal 120s: 12 trajectories, 6000 controls
+22:06:09 [logs] xarm7 shifted 30s: 3 trajectories, 1500 controls
+22:11:56 [logs] xarm7 shifted 60s: 6 trajectories, 3000 controls
+22:15:50 [logs] xarm7 shifted 120s: 12 trajectories, 6000 controls
+22:17:06 [adapt] nominal_30s_full: 1485 windows, planner_frozen=True, 75.7s, last={'update': 1000, 'loss': 0.0018225183011963964, 'steps': 1.0, 'idm_action_loss': 0.0018225183011963964, 'idm_action_loss_unweighted': 0.021875722333788872}
+22:18:40 [adapt] nominal_30s_lora: 1485 windows, planner_frozen=True, 93.9s, last={'update': 1000, 'loss': 0.0033471903298050165, 'steps': 1.0, 'idm_action_loss': 0.0033471903298050165, 'idm_action_loss_unweighted': 0.024877134710550308}
+22:20:00 [adapt] nominal_60s_full: 2970 windows, planner_frozen=True, 80.2s, last={'update': 1000, 'loss': 0.0020595251116901636, 'steps': 1.0, 'idm_action_loss': 0.0020595251116901636, 'idm_action_loss_unweighted': 0.022321635857224464}
+22:21:34 [adapt] nominal_60s_lora: 2970 windows, planner_frozen=True, 93.9s, last={'update': 1000, 'loss': 0.003635775065049529, 'steps': 1.0, 'idm_action_loss': 0.003635775065049529, 'idm_action_loss_unweighted': 0.022547002881765366}
+22:22:50 [adapt] nominal_120s_full: 5940 windows, planner_frozen=True, 76.4s, last={'update': 1000, 'loss': 0.002690325491130352, 'steps': 1.0, 'idm_action_loss': 0.002690325491130352, 'idm_action_loss_unweighted': 0.026143470779061317}
+22:24:23 [adapt] nominal_120s_lora: 5940 windows, planner_frozen=True, 92.8s, last={'update': 1000, 'loss': 0.004652169067412615, 'steps': 1.0, 'idm_action_loss': 0.004652169067412615, 'idm_action_loss_unweighted': 0.02299557998776436}
+22:25:39 [adapt] shifted_30s_full: 1485 windows, planner_frozen=True, 75.7s, last={'update': 1000, 'loss': 0.002131354995071888, 'steps': 1.0, 'idm_action_loss': 0.002131354995071888, 'idm_action_loss_unweighted': 0.02151506394147873}
+22:27:11 [adapt] shifted_30s_lora: 1485 windows, planner_frozen=True, 92.2s, last={'update': 1000, 'loss': 0.0028967144899070263, 'steps': 1.0, 'idm_action_loss': 0.0028967144899070263, 'idm_action_loss_unweighted': 0.02600844018161297}
+22:28:29 [adapt] shifted_60s_full: 2970 windows, planner_frozen=True, 78.2s, last={'update': 1000, 'loss': 0.002405761741101742, 'steps': 1.0, 'idm_action_loss': 0.002405761741101742, 'idm_action_loss_unweighted': 0.0229128897190094}
+22:30:01 [adapt] shifted_60s_lora: 2970 windows, planner_frozen=True, 91.7s, last={'update': 1000, 'loss': 0.0035937114153057337, 'steps': 1.0, 'idm_action_loss': 0.0035937114153057337, 'idm_action_loss_unweighted': 0.02438114769756794}
+22:31:17 [adapt] shifted_120s_full: 5940 windows, planner_frozen=True, 75.7s, last={'update': 1000, 'loss': 0.0027916862163692713, 'steps': 1.0, 'idm_action_loss': 0.0027916862163692713, 'idm_action_loss_unweighted': 0.02277112938463688}
+22:32:49 [adapt] shifted_120s_lora: 5940 windows, planner_frozen=True, 91.6s, last={'update': 1000, 'loss': 0.004615391604602337, 'steps': 1.0, 'idm_action_loss': 0.004615391604602337, 'idm_action_loss_unweighted': 0.0248463973402977}
+22:34:15 [evaluate] xarm7 nominal  teacher (scripted, no adaptation)    0/8 {'timeout': 8}
+22:34:15 [evaluate] xarm7 nominal  obstacle_feedback (scripted)         4/8 {'speed_limit': 4, 'success': 4}
+22:34:15 [evaluate] xarm7 nominal  FADA source student, 0 s             0/8 {'timeout': 8}
+22:34:15 [evaluate] xarm7 nominal  FADA full, 30 s                      0/8 {'timeout': 8}
+22:34:15 [evaluate] xarm7 nominal  FADA lora, 30 s                      0/8 {'timeout': 8}
+22:34:15 [evaluate] xarm7 nominal  FADA full, 60 s                      0/8 {'timeout': 8}
+22:34:15 [evaluate] xarm7 nominal  FADA lora, 60 s                      0/8 {'timeout': 8}
+22:34:15 [evaluate] xarm7 nominal  FADA full, 120 s                     0/8 {'timeout': 8}
+22:34:15 [evaluate] xarm7 nominal  FADA lora, 120 s                     0/8 {'timeout': 8}
+22:35:42 [evaluate] xarm7 shifted  teacher (scripted, no adaptation)    0/8 {'timeout': 8}
+22:35:42 [evaluate] xarm7 shifted  obstacle_feedback (scripted)         4/8 {'timeout': 4, 'success': 4}
+22:35:42 [evaluate] xarm7 shifted  FADA source student, 0 s             0/8 {'timeout': 8}
+22:35:42 [evaluate] xarm7 shifted  FADA full, 30 s                      0/8 {'timeout': 8}
+22:35:42 [evaluate] xarm7 shifted  FADA lora, 30 s                      0/8 {'timeout': 8}
+22:35:42 [evaluate] xarm7 shifted  FADA full, 60 s                      0/8 {'timeout': 8}
+22:35:42 [evaluate] xarm7 shifted  FADA lora, 60 s                      0/8 {'timeout': 8}
+22:35:42 [evaluate] xarm7 shifted  FADA full, 120 s                     0/8 {'timeout': 8}
+22:35:42 [evaluate] xarm7 shifted  FADA lora, 120 s                     0/8 {'timeout': 8}
+22:35:42 done

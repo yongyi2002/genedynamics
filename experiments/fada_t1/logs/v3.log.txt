@@ -1,0 +1,217 @@
+21:13:15 continuing from v2: linked teacher, bc and DAgger rounds 1..12
+21:13:15 run=v3 stages=['bc', 'dagger', 'heldout', 'source', 'teacher'] output=results/_local/fada_t1/v3
+21:13:15 [teacher] train success rate 1.00
+21:13:24 [dagger] round 13 beta=0.00 mode0 seed21213000: 83 labels, {'timeout': 1}
+21:13:27 [dagger] round 13 beta=0.00 mode1 seed21213001: 67 labels, {'success': 1}
+21:13:31 [dagger] round 13 beta=0.00 mode0 seed21213002: 83 labels, {'timeout': 1}
+21:13:34 [dagger] round 13 beta=0.00 mode1 seed21213003: 67 labels, {'success': 1}
+21:13:38 [dagger] round 13 beta=0.00 mode0 seed21213004: 83 labels, {'timeout': 1}
+21:13:42 [dagger] round 13 beta=0.00 mode1 seed21213005: 67 labels, {'success': 1}
+21:13:46 [dagger] round 13 beta=0.00 mode0 seed21213006: 82 labels, {'success': 1}
+21:13:50 [dagger] round 13 beta=0.00 mode1 seed21213007: 83 labels, {'timeout': 1}
+21:14:21 [dagger r13] update 250/2000 idm=0.0009 planner=0.0018 (31s)
+21:14:54 [dagger r13] update 500/2000 idm=0.0010 planner=0.0014 (64s)
+21:15:27 [dagger r13] update 750/2000 idm=0.0014 planner=0.0015 (97s)
+21:15:59 [dagger r13] update 1000/2000 idm=0.0007 planner=0.0011 (130s)
+21:16:32 [dagger r13] update 1250/2000 idm=0.0007 planner=0.0020 (162s)
+21:17:05 [dagger r13] update 1500/2000 idm=0.0007 planner=0.0014 (196s)
+21:17:38 [dagger r13] update 1750/2000 idm=0.0009 planner=0.0016 (229s)
+21:18:12 [dagger r13] update 2000/2000 idm=0.0012 planner=0.0014 (262s)
+21:18:22 [dagger] round 13 selection: 0/8 {'timeout': 8}
+21:18:26 [dagger] round 14 beta=0.00 mode0 seed21214000: 77 labels, {'success': 1}
+21:18:30 [dagger] round 14 beta=0.00 mode1 seed21214001: 83 labels, {'timeout': 1}
+21:18:35 [dagger] round 14 beta=0.00 mode0 seed21214002: 83 labels, {'timeout': 1}
+21:18:38 [dagger] round 14 beta=0.00 mode1 seed21214003: 69 labels, {'success': 1}
+21:18:43 [dagger] round 14 beta=0.00 mode0 seed21214004: 83 labels, {'timeout': 1}
+21:18:47 [dagger] round 14 beta=0.00 mode1 seed21214005: 83 labels, {'timeout': 1}
+21:18:51 [dagger] round 14 beta=0.00 mode0 seed21214006: 83 labels, {'timeout': 1}
+21:18:56 [dagger] round 14 beta=0.00 mode1 seed21214007: 83 labels, {'timeout': 1}
+21:19:29 [dagger r14] update 250/2000 idm=0.0013 planner=0.0017 (33s)
+21:20:03 [dagger r14] update 500/2000 idm=0.0007 planner=0.0016 (67s)
+21:20:37 [dagger r14] update 750/2000 idm=0.0008 planner=0.0013 (101s)
+21:21:11 [dagger r14] update 1000/2000 idm=0.0014 planner=0.0020 (136s)
+21:21:46 [dagger r14] update 1250/2000 idm=0.0011 planner=0.0014 (170s)
+21:22:21 [dagger r14] update 1500/2000 idm=0.0007 planner=0.0012 (205s)
+21:22:56 [dagger r14] update 1750/2000 idm=0.0012 planner=0.0015 (240s)
+21:23:32 [dagger r14] update 2000/2000 idm=0.0008 planner=0.0013 (276s)
+21:23:42 [dagger] round 14 selection: 6/8 {'success': 6, 'timeout': 2}
+21:23:46 [dagger] round 15 beta=0.00 mode0 seed21215000: 79 labels, {'success': 1}
+21:23:50 [dagger] round 15 beta=0.00 mode1 seed21215001: 68 labels, {'success': 1}
+21:23:54 [dagger] round 15 beta=0.00 mode0 seed21215002: 76 labels, {'success': 1}
+21:23:57 [dagger] round 15 beta=0.00 mode1 seed21215003: 68 labels, {'success': 1}
+21:24:02 [dagger] round 15 beta=0.00 mode0 seed21215004: 79 labels, {'success': 1}
+21:24:05 [dagger] round 15 beta=0.00 mode1 seed21215005: 69 labels, {'success': 1}
+21:24:09 [dagger] round 15 beta=0.00 mode0 seed21215006: 79 labels, {'success': 1}
+21:24:13 [dagger] round 15 beta=0.00 mode1 seed21215007: 68 labels, {'success': 1}
+21:24:48 [dagger r15] update 250/2000 idm=0.0008 planner=0.0013 (35s)
+21:25:23 [dagger r15] update 500/2000 idm=0.0010 planner=0.0015 (70s)
+21:25:58 [dagger r15] update 750/2000 idm=0.0006 planner=0.0012 (105s)
+21:26:34 [dagger r15] update 1000/2000 idm=0.0006 planner=0.0013 (141s)
+21:27:09 [dagger r15] update 1250/2000 idm=0.0008 planner=0.0015 (176s)
+21:27:45 [dagger r15] update 1500/2000 idm=0.0011 planner=0.0015 (212s)
+21:28:21 [dagger r15] update 1750/2000 idm=0.0006 planner=0.0011 (248s)
+21:28:56 [dagger r15] update 2000/2000 idm=0.0007 planner=0.0009 (283s)
+21:29:07 [dagger] round 15 selection: 4/8 {'success': 4, 'timeout': 4}
+21:29:12 [dagger] round 16 beta=0.00 mode0 seed21216000: 76 labels, {'success': 1}
+21:29:16 [dagger] round 16 beta=0.00 mode1 seed21216001: 83 labels, {'timeout': 1}
+21:29:20 [dagger] round 16 beta=0.00 mode0 seed21216002: 76 labels, {'success': 1}
+21:29:25 [dagger] round 16 beta=0.00 mode1 seed21216003: 83 labels, {'timeout': 1}
+21:29:29 [dagger] round 16 beta=0.00 mode0 seed21216004: 75 labels, {'success': 1}
+21:29:34 [dagger] round 16 beta=0.00 mode1 seed21216005: 83 labels, {'timeout': 1}
+21:29:38 [dagger] round 16 beta=0.00 mode0 seed21216006: 75 labels, {'success': 1}
+21:29:43 [dagger] round 16 beta=0.00 mode1 seed21216007: 83 labels, {'timeout': 1}
+21:30:18 [dagger r16] update 250/2000 idm=0.0007 planner=0.0018 (35s)
+21:30:53 [dagger r16] update 500/2000 idm=0.0006 planner=0.0019 (71s)
+21:31:29 [dagger r16] update 750/2000 idm=0.0007 planner=0.0015 (106s)
+21:32:04 [dagger r16] update 1000/2000 idm=0.0008 planner=0.0022 (142s)
+21:32:40 [dagger r16] update 1250/2000 idm=0.0005 planner=0.0013 (178s)
+21:33:17 [dagger r16] update 1500/2000 idm=0.0008 planner=0.0015 (214s)
+21:33:54 [dagger r16] update 1750/2000 idm=0.0009 planner=0.0017 (251s)
+21:34:30 [dagger r16] update 2000/2000 idm=0.0006 planner=0.0013 (288s)
+21:34:42 [dagger] round 16 selection: 4/8 {'success': 4, 'timeout': 4}
+21:34:46 [dagger] round 17 beta=0.00 mode0 seed21217000: 83 labels, {'timeout': 1}
+21:34:51 [dagger] round 17 beta=0.00 mode1 seed21217001: 78 labels, {'success': 1}
+21:34:55 [dagger] round 17 beta=0.00 mode0 seed21217002: 83 labels, {'timeout': 1}
+21:35:00 [dagger] round 17 beta=0.00 mode1 seed21217003: 78 labels, {'success': 1}
+21:35:05 [dagger] round 17 beta=0.00 mode0 seed21217004: 83 labels, {'timeout': 1}
+21:35:09 [dagger] round 17 beta=0.00 mode1 seed21217005: 78 labels, {'success': 1}
+21:35:14 [dagger] round 17 beta=0.00 mode0 seed21217006: 83 labels, {'timeout': 1}
+21:35:18 [dagger] round 17 beta=0.00 mode1 seed21217007: 78 labels, {'success': 1}
+21:35:56 [dagger r17] update 250/2000 idm=0.0005 planner=0.0014 (37s)
+21:36:33 [dagger r17] update 500/2000 idm=0.0006 planner=0.0013 (75s)
+21:37:11 [dagger r17] update 750/2000 idm=0.0005 planner=0.0010 (112s)
+21:37:48 [dagger r17] update 1000/2000 idm=0.0007 planner=0.0012 (149s)
+21:38:26 [dagger r17] update 1250/2000 idm=0.0008 planner=0.0010 (187s)
+21:39:05 [dagger r17] update 1500/2000 idm=0.0006 planner=0.0010 (226s)
+21:39:43 [dagger r17] update 1750/2000 idm=0.0009 planner=0.0011 (265s)
+21:40:22 [dagger r17] update 2000/2000 idm=0.0006 planner=0.0008 (304s)
+21:40:33 [dagger] round 17 selection: 8/8 {'success': 8}
+21:40:38 [dagger] round 18 beta=0.00 mode0 seed21218000: 75 labels, {'success': 1}
+21:40:42 [dagger] round 18 beta=0.00 mode1 seed21218001: 72 labels, {'success': 1}
+21:40:47 [dagger] round 18 beta=0.00 mode0 seed21218002: 75 labels, {'success': 1}
+21:40:52 [dagger] round 18 beta=0.00 mode1 seed21218003: 72 labels, {'success': 1}
+21:40:56 [dagger] round 18 beta=0.00 mode0 seed21218004: 75 labels, {'success': 1}
+21:41:00 [dagger] round 18 beta=0.00 mode1 seed21218005: 72 labels, {'success': 1}
+21:41:05 [dagger] round 18 beta=0.00 mode0 seed21218006: 77 labels, {'success': 1}
+21:41:09 [dagger] round 18 beta=0.00 mode1 seed21218007: 72 labels, {'success': 1}
+21:41:46 [dagger r18] update 250/2000 idm=0.0008 planner=0.0012 (37s)
+21:42:23 [dagger r18] update 500/2000 idm=0.0006 planner=0.0011 (74s)
+21:43:00 [dagger r18] update 750/2000 idm=0.0008 planner=0.0012 (110s)
+21:43:35 [dagger r18] update 1000/2000 idm=0.0004 planner=0.0010 (146s)
+21:44:10 [dagger r18] update 1250/2000 idm=0.0005 planner=0.0009 (181s)
+21:44:46 [dagger r18] update 1500/2000 idm=0.0007 planner=0.0012 (216s)
+21:45:21 [dagger r18] update 1750/2000 idm=0.0008 planner=0.0011 (252s)
+21:45:57 [dagger r18] update 2000/2000 idm=0.0007 planner=0.0013 (288s)
+21:46:07 [dagger] round 18 selection: 8/8 {'success': 8}
+21:46:11 [dagger] round 19 beta=0.00 mode0 seed21219000: 74 labels, {'success': 1}
+21:46:15 [dagger] round 19 beta=0.00 mode1 seed21219001: 67 labels, {'success': 1}
+21:46:20 [dagger] round 19 beta=0.00 mode0 seed21219002: 74 labels, {'success': 1}
+21:46:23 [dagger] round 19 beta=0.00 mode1 seed21219003: 67 labels, {'success': 1}
+21:46:28 [dagger] round 19 beta=0.00 mode0 seed21219004: 74 labels, {'success': 1}
+21:46:31 [dagger] round 19 beta=0.00 mode1 seed21219005: 67 labels, {'success': 1}
+21:46:35 [dagger] round 19 beta=0.00 mode0 seed21219006: 74 labels, {'success': 1}
+21:46:39 [dagger] round 19 beta=0.00 mode1 seed21219007: 67 labels, {'success': 1}
+21:47:15 [dagger r19] update 250/2000 idm=0.0004 planner=0.0011 (36s)
+21:47:51 [dagger r19] update 500/2000 idm=0.0005 planner=0.0014 (72s)
+21:48:26 [dagger r19] update 750/2000 idm=0.0006 planner=0.0014 (107s)
+21:49:02 [dagger r19] update 1000/2000 idm=0.0006 planner=0.0015 (143s)
+21:49:40 [dagger r19] update 1250/2000 idm=0.0005 planner=0.0011 (181s)
+21:50:16 [dagger r19] update 1500/2000 idm=0.0007 planner=0.0008 (217s)
+21:50:53 [dagger r19] update 1750/2000 idm=0.0006 planner=0.0011 (254s)
+21:51:29 [dagger r19] update 2000/2000 idm=0.0005 planner=0.0008 (290s)
+21:51:39 [dagger] round 19 selection: 8/8 {'success': 8}
+21:51:43 [dagger] round 20 beta=0.00 mode0 seed21220000: 72 labels, {'success': 1}
+21:51:46 [dagger] round 20 beta=0.00 mode1 seed21220001: 67 labels, {'success': 1}
+21:51:50 [dagger] round 20 beta=0.00 mode0 seed21220002: 72 labels, {'success': 1}
+21:51:54 [dagger] round 20 beta=0.00 mode1 seed21220003: 66 labels, {'success': 1}
+21:51:58 [dagger] round 20 beta=0.00 mode0 seed21220004: 72 labels, {'success': 1}
+21:52:01 [dagger] round 20 beta=0.00 mode1 seed21220005: 66 labels, {'success': 1}
+21:52:05 [dagger] round 20 beta=0.00 mode0 seed21220006: 72 labels, {'success': 1}
+21:52:09 [dagger] round 20 beta=0.00 mode1 seed21220007: 67 labels, {'success': 1}
+21:52:44 [dagger r20] update 250/2000 idm=0.0005 planner=0.0010 (35s)
+21:53:20 [dagger r20] update 500/2000 idm=0.0006 planner=0.0009 (71s)
+21:53:54 [dagger r20] update 750/2000 idm=0.0007 planner=0.0011 (105s)
+21:54:29 [dagger r20] update 1000/2000 idm=0.0005 planner=0.0009 (140s)
+21:55:04 [dagger r20] update 1250/2000 idm=0.0010 planner=0.0009 (176s)
+21:55:41 [dagger r20] update 1500/2000 idm=0.0008 planner=0.0012 (212s)
+21:56:17 [dagger r20] update 1750/2000 idm=0.0006 planner=0.0010 (249s)
+21:56:54 [dagger r20] update 2000/2000 idm=0.0004 planner=0.0007 (285s)
+21:57:04 [dagger] round 20 selection: 8/8 {'success': 8}
+21:57:08 [dagger] round 21 beta=0.00 mode0 seed21221000: 74 labels, {'success': 1}
+21:57:11 [dagger] round 21 beta=0.00 mode1 seed21221001: 66 labels, {'success': 1}
+21:57:15 [dagger] round 21 beta=0.00 mode0 seed21221002: 73 labels, {'success': 1}
+21:57:19 [dagger] round 21 beta=0.00 mode1 seed21221003: 67 labels, {'success': 1}
+21:57:23 [dagger] round 21 beta=0.00 mode0 seed21221004: 74 labels, {'success': 1}
+21:57:26 [dagger] round 21 beta=0.00 mode1 seed21221005: 67 labels, {'success': 1}
+21:57:31 [dagger] round 21 beta=0.00 mode0 seed21221006: 74 labels, {'success': 1}
+21:57:34 [dagger] round 21 beta=0.00 mode1 seed21221007: 67 labels, {'success': 1}
+21:58:11 [dagger r21] update 250/2000 idm=0.0005 planner=0.0011 (37s)
+21:58:49 [dagger r21] update 500/2000 idm=0.0007 planner=0.0009 (75s)
+21:59:28 [dagger r21] update 750/2000 idm=0.0008 planner=0.0010 (114s)
+22:00:06 [dagger r21] update 1000/2000 idm=0.0007 planner=0.0014 (152s)
+22:00:43 [dagger r21] update 1250/2000 idm=0.0004 planner=0.0007 (188s)
+22:01:19 [dagger r21] update 1500/2000 idm=0.0005 planner=0.0009 (225s)
+22:01:56 [dagger r21] update 1750/2000 idm=0.0005 planner=0.0010 (262s)
+22:02:33 [dagger r21] update 2000/2000 idm=0.0003 planner=0.0007 (299s)
+22:02:44 [dagger] round 21 selection: 4/8 {'success': 4, 'timeout': 4}
+22:02:49 [dagger] round 22 beta=0.00 mode0 seed21222000: 83 labels, {'timeout': 1}
+22:02:53 [dagger] round 22 beta=0.00 mode1 seed21222001: 71 labels, {'success': 1}
+22:02:58 [dagger] round 22 beta=0.00 mode0 seed21222002: 83 labels, {'timeout': 1}
+22:03:02 [dagger] round 22 beta=0.00 mode1 seed21222003: 74 labels, {'success': 1}
+22:03:07 [dagger] round 22 beta=0.00 mode0 seed21222004: 83 labels, {'timeout': 1}
+22:03:11 [dagger] round 22 beta=0.00 mode1 seed21222005: 73 labels, {'success': 1}
+22:03:16 [dagger] round 22 beta=0.00 mode0 seed21222006: 83 labels, {'timeout': 1}
+22:03:20 [dagger] round 22 beta=0.00 mode1 seed21222007: 73 labels, {'success': 1}
+22:03:56 [dagger r22] update 250/2000 idm=0.0007 planner=0.0010 (36s)
+22:04:31 [dagger r22] update 500/2000 idm=0.0007 planner=0.0012 (72s)
+22:05:06 [dagger r22] update 750/2000 idm=0.0005 planner=0.0011 (106s)
+22:05:40 [dagger r22] update 1000/2000 idm=0.0007 planner=0.0008 (140s)
+22:06:14 [dagger r22] update 1250/2000 idm=0.0003 planner=0.0007 (174s)
+22:06:49 [dagger r22] update 1500/2000 idm=0.0007 planner=0.0008 (210s)
+22:07:24 [dagger r22] update 1750/2000 idm=0.0004 planner=0.0010 (244s)
+22:07:59 [dagger r22] update 2000/2000 idm=0.0004 planner=0.0011 (279s)
+22:08:08 [dagger] round 22 selection: 8/8 {'success': 8}
+22:08:11 [dagger] round 23 beta=0.00 mode0 seed21223000: 70 labels, {'success': 1}
+22:08:15 [dagger] round 23 beta=0.00 mode1 seed21223001: 67 labels, {'success': 1}
+22:08:18 [dagger] round 23 beta=0.00 mode0 seed21223002: 70 labels, {'success': 1}
+22:08:22 [dagger] round 23 beta=0.00 mode1 seed21223003: 68 labels, {'success': 1}
+22:08:25 [dagger] round 23 beta=0.00 mode0 seed21223004: 70 labels, {'success': 1}
+22:08:29 [dagger] round 23 beta=0.00 mode1 seed21223005: 68 labels, {'success': 1}
+22:08:32 [dagger] round 23 beta=0.00 mode0 seed21223006: 70 labels, {'success': 1}
+22:08:36 [dagger] round 23 beta=0.00 mode1 seed21223007: 67 labels, {'success': 1}
+22:09:09 [dagger r23] update 250/2000 idm=0.0005 planner=0.0010 (34s)
+22:09:43 [dagger r23] update 500/2000 idm=0.0006 planner=0.0009 (68s)
+22:10:17 [dagger r23] update 750/2000 idm=0.0006 planner=0.0009 (102s)
+22:10:51 [dagger r23] update 1000/2000 idm=0.0003 planner=0.0009 (136s)
+22:11:26 [dagger r23] update 1250/2000 idm=0.0005 planner=0.0011 (170s)
+22:12:01 [dagger r23] update 1500/2000 idm=0.0004 planner=0.0010 (205s)
+22:12:36 [dagger r23] update 1750/2000 idm=0.0005 planner=0.0008 (241s)
+22:13:11 [dagger r23] update 2000/2000 idm=0.0004 planner=0.0008 (276s)
+22:13:21 [dagger] round 23 selection: 8/8 {'success': 8}
+22:13:25 [dagger] round 24 beta=0.00 mode0 seed21224000: 72 labels, {'success': 1}
+22:13:28 [dagger] round 24 beta=0.00 mode1 seed21224001: 67 labels, {'success': 1}
+22:13:32 [dagger] round 24 beta=0.00 mode0 seed21224002: 72 labels, {'success': 1}
+22:13:36 [dagger] round 24 beta=0.00 mode1 seed21224003: 67 labels, {'success': 1}
+22:13:40 [dagger] round 24 beta=0.00 mode0 seed21224004: 72 labels, {'success': 1}
+22:13:43 [dagger] round 24 beta=0.00 mode1 seed21224005: 67 labels, {'success': 1}
+22:13:47 [dagger] round 24 beta=0.00 mode0 seed21224006: 71 labels, {'success': 1}
+22:13:51 [dagger] round 24 beta=0.00 mode1 seed21224007: 67 labels, {'success': 1}
+22:14:27 [dagger r24] update 250/2000 idm=0.0005 planner=0.0008 (36s)
+22:15:03 [dagger r24] update 500/2000 idm=0.0007 planner=0.0007 (72s)
+22:15:39 [dagger r24] update 750/2000 idm=0.0004 planner=0.0008 (108s)
+22:16:16 [dagger r24] update 1000/2000 idm=0.0006 planner=0.0010 (145s)
+22:16:52 [dagger r24] update 1250/2000 idm=0.0006 planner=0.0009 (181s)
+22:17:28 [dagger r24] update 1500/2000 idm=0.0004 planner=0.0006 (217s)
+22:18:04 [dagger r24] update 1750/2000 idm=0.0004 planner=0.0009 (253s)
+22:18:41 [dagger r24] update 2000/2000 idm=0.0005 planner=0.0009 (290s)
+22:18:51 [dagger] round 24 selection: 8/8 {'success': 8}
+22:18:51 [dagger] selected round 24 (8/8 on selection seeds)
+22:19:10 [heldout] rerank round 24: 16/16 {'mode_0': 1.0, 'mode_1': 1.0}
+22:19:27 [heldout] rerank round 23: 16/16 {'mode_0': 1.0, 'mode_1': 1.0}
+22:19:44 [heldout] rerank round 22: 16/16 {'mode_0': 1.0, 'mode_1': 1.0}
+22:20:24 [heldout] round 12: 11/32 {'mode_0': 0.25, 'mode_1': 0.4375} {'success': 11, 'timeout': 21}
+22:21:01 [heldout] round 24: 32/32 {'mode_0': 1.0, 'mode_1': 1.0} {'success': 32}
+22:21:27 [source] panda fada_student: 8/8 {'success': 8}
+22:21:27 [source] panda bc_only: 0/8 {'timeout': 8}
+22:21:27 [source] panda teacher: 8/8 {'success': 8}
+22:21:27 done

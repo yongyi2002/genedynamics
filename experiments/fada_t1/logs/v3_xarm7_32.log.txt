@@ -1,0 +1,20 @@
+18:32:52 run=v3 stages=['evaluate'] output=results/_local/fada_t1/v3
+18:38:19 [evaluate] xarm7 nominal  teacher (scripted, no adaptation)    0/32 {'timeout': 32}
+18:38:19 [evaluate] xarm7 nominal  obstacle_feedback (scripted)         16/32 {'speed_limit': 16, 'success': 16}
+18:38:19 [evaluate] xarm7 nominal  FADA source student, 0 s             0/32 {'timeout': 32}
+18:38:19 [evaluate] xarm7 nominal  FADA full, 30 s                      0/32 {'timeout': 32}
+18:38:19 [evaluate] xarm7 nominal  FADA lora, 30 s                      0/32 {'timeout': 32}
+18:38:19 [evaluate] xarm7 nominal  FADA full, 60 s                      0/32 {'timeout': 32}
+18:38:19 [evaluate] xarm7 nominal  FADA lora, 60 s                      0/32 {'timeout': 32}
+18:38:19 [evaluate] xarm7 nominal  FADA full, 120 s                     0/32 {'timeout': 32}
+18:38:19 [evaluate] xarm7 nominal  FADA lora, 120 s                     0/32 {'timeout': 32}
+18:43:52 [evaluate] xarm7 shifted  teacher (scripted, no adaptation)    0/32 {'timeout': 32}
+18:43:52 [evaluate] xarm7 shifted  obstacle_feedback (scripted)         16/32 {'timeout': 16, 'success': 16}
+18:43:52 [evaluate] xarm7 shifted  FADA source student, 0 s             0/32 {'timeout': 32}
+18:43:52 [evaluate] xarm7 shifted  FADA full, 30 s                      0/32 {'timeout': 32}
+18:43:52 [evaluate] xarm7 shifted  FADA lora, 30 s                      0/32 {'timeout': 32}
+18:43:52 [evaluate] xarm7 shifted  FADA full, 60 s                      0/32 {'timeout': 32}
+18:43:52 [evaluate] xarm7 shifted  FADA lora, 60 s                      0/32 {'timeout': 32}
+18:43:52 [evaluate] xarm7 shifted  FADA full, 120 s                     0/32 {'timeout': 32}
+18:43:52 [evaluate] xarm7 shifted  FADA lora, 120 s                     0/32 {'timeout': 32}
+18:43:52 done

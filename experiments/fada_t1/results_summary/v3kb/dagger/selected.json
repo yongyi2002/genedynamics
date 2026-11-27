@@ -1,0 +1,32 @@
+{
+  "round": 24,
+  "selection_successes": 8,
+  "selection_episodes": 8,
+  "checkpoint": "results/_local/fada_t1/v3kb/dagger/round24/checkpoint.pt",
+  "per_round": {
+    "round1": 0,
+    "round2": 0,
+    "round3": 0,
+    "round4": 0,
+    "round5": 0,
+    "round6": 0,
+    "round7": 0,
+    "round8": 2,
+    "round9": 0,
+    "round10": 3,
+    "round11": 0,
+    "round12": 5,
+    "round13": 0,
+    "round14": 6,
+    "round15": 4,
+    "round16": 4,
+    "round17": 8,
+    "round18": 8,
+    "round19": 8,
+    "round20": 8,
+    "round21": 4,
+    "round22": 8,
+    "round23": 8,
+    "round24": 8
+  }
+}

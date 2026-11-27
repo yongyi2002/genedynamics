@@ -1,0 +1,98 @@
+{
+  "teacher_probability": 0.0,
+  "episodes": [
+    {
+      "seed": 21204000,
+      "mode": 0,
+      "labels": 83,
+      "outcomes": {
+        "timeout": 1
+      }
+    },
+    {
+      "seed": 21204001,
+      "mode": 1,
+      "labels": 83,
+      "outcomes": {
+        "timeout": 1
+      }
+    },
+    {
+      "seed": 21204002,
+      "mode": 0,
+      "labels": 83,
+      "outcomes": {
+        "timeout": 1
+      }
+    },
+    {
+      "seed": 21204003,
+      "mode": 1,
+      "labels": 83,
+      "outcomes": {
+        "timeout": 1
+      }
+    },
+    {
+      "seed": 21204004,
+      "mode": 0,
+      "labels": 83,
+      "outcomes": {
+        "timeout": 1
+      }
+    },
+    {
+      "seed": 21204005,
+      "mode": 1,
+      "labels": 83,
+      "outcomes": {
+        "timeout": 1
+      }
+    }
+  ],
+  "total_shadow_labels": 1991,
+  "curve": [
+    {
+      "update": 250,
+      "idm_action_loss": 0.008371398784220219,
+      "planner_via_idm_action_loss": 0.01704508252441883,
+      "planner_observation_loss": 0.0,
+      "planner_total_loss": 0.01704508252441883
+    },
+    {
+      "update": 500,
+      "idm_action_loss": 0.009145225398242474,
+      "planner_via_idm_action_loss": 0.022722236812114716,
+      "planner_observation_loss": 0.0,
+      "planner_total_loss": 0.022722236812114716
+    },
+    {
+      "update": 750,
+      "idm_action_loss": 0.006672022398561239,
+      "planner_via_idm_action_loss": 0.019635207951068878,
+      "planner_observation_loss": 0.0,
+      "planner_total_loss": 0.019635207951068878
+    },
+    {
+      "update": 1000,
+      "idm_action_loss": 0.004922077525407076,
+      "planner_via_idm_action_loss": 0.017062800005078316,
+      "planner_observation_loss": 0.0,
+      "planner_total_loss": 0.017062800005078316
+    },
+    {
+      "update": 1250,
+      "idm_action_loss": 0.0037713476922363043,
+      "planner_via_idm_action_loss": 0.009767605923116207,
+      "planner_observation_loss": 0.0,
+      "planner_total_loss": 0.009767605923116207
+    },
+    {
+      "update": 1500,
+      "idm_action_loss": 0.008064014837145805,
+      "planner_via_idm_action_loss": 0.01733042113482952,
+      "planner_observation_loss": 0.0,
+      "planner_total_loss": 0.01733042113482952
+    }
+  ]
+}
