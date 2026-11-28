@@ -1,0 +1,269 @@
+{
+  "seeds": [
+    22500000,
+    22500001,
+    22500002,
+    22500003,
+    22500004,
+    22500005,
+    22500006,
+    22500007,
+    22500008,
+    22500009,
+    22500010,
+    22500011,
+    22500012,
+    22500013,
+    22500014,
+    22500015,
+    22500016,
+    22500017,
+    22500018,
+    22500019,
+    22500020,
+    22500021,
+    22500022,
+    22500023,
+    22500024,
+    22500025,
+    22500026,
+    22500027,
+    22500028,
+    22500029,
+    22500030,
+    22500031
+  ],
+  "modes": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "table": {
+    "nominal": {
+      "teacher (scripted, no adaptation)": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 32
+        },
+        "per_mode": {}
+      },
+      "guide_wrench_projection (scripted)": {
+        "successes": 16,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 16,
+          "success": 16
+        },
+        "per_mode": {}
+      },
+      "FADA source student, 0 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 32
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA full, 30 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 32
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA lora, 30 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 32
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA full, 60 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 32
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA lora, 60 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 32
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA full, 120 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 32
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA lora, 120 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 32
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      }
+    },
+    "shifted": {
+      "teacher (scripted, no adaptation)": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "timeout": 31,
+          "overforce": 1
+        },
+        "per_mode": {}
+      },
+      "guide_wrench_projection (scripted)": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "timeout": 32
+        },
+        "per_mode": {}
+      },
+      "FADA source student, 0 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 30,
+          "timeout": 2
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA full, 30 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 32
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA lora, 30 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 31,
+          "timeout": 1
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA full, 60 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 28,
+          "timeout": 4
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA lora, 60 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 29,
+          "timeout": 3
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA full, 120 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 32
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      },
+      "FADA lora, 120 s": {
+        "successes": 0,
+        "requested": 32,
+        "outcomes": {
+          "overforce": 31,
+          "timeout": 1
+        },
+        "per_mode": {
+          "mode_0": 0.0,
+          "mode_1": 0.0
+        }
+      }
+    }
+  }
+}

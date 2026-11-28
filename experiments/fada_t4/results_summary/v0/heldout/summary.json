@@ -1,0 +1,51 @@
+{
+  "chosen_round": 24,
+  "rerank": {
+    "24": {
+      "successes": 16,
+      "per_mode": {
+        "mode_0": 1.0,
+        "mode_1": 1.0
+      }
+    },
+    "23": {
+      "successes": 16,
+      "per_mode": {
+        "mode_0": 1.0,
+        "mode_1": 1.0
+      }
+    },
+    "22": {
+      "successes": 16,
+      "per_mode": {
+        "mode_0": 1.0,
+        "mode_1": 1.0
+      }
+    }
+  },
+  "heldout": {
+    "round12": {
+      "successes": 17,
+      "episodes": 32,
+      "per_mode": {
+        "mode_0": 0.9375,
+        "mode_1": 0.125
+      },
+      "outcomes": {
+        "success": 17,
+        "timeout": 15
+      }
+    },
+    "round24": {
+      "successes": 32,
+      "episodes": 32,
+      "per_mode": {
+        "mode_0": 1.0,
+        "mode_1": 1.0
+      },
+      "outcomes": {
+        "success": 32
+      }
+    }
+  }
+}

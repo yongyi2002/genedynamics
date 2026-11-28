@@ -1,0 +1,36 @@
+{
+  "windows": 2975,
+  "method": "lora",
+  "planner_frozen": true,
+  "wall_s": 99.7,
+  "curve": [
+    {
+      "update": 250,
+      "loss": 0.0002449446474201977,
+      "steps": 1.0,
+      "idm_action_loss": 0.0002449446474201977,
+      "idm_action_loss_unweighted": 0.0014617706183344126
+    },
+    {
+      "update": 500,
+      "loss": 0.00017047928122337908,
+      "steps": 1.0,
+      "idm_action_loss": 0.00017047928122337908,
+      "idm_action_loss_unweighted": 0.0012915085535496473
+    },
+    {
+      "update": 750,
+      "loss": 9.074784611584619e-05,
+      "steps": 1.0,
+      "idm_action_loss": 9.074784611584619e-05,
+      "idm_action_loss_unweighted": 0.0011894928757101297
+    },
+    {
+      "update": 1000,
+      "loss": 0.0001812668633647263,
+      "steps": 1.0,
+      "idm_action_loss": 0.0001812668633647263,
+      "idm_action_loss_unweighted": 0.0012725659180432558
+    }
+  ]
+}

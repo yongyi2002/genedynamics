@@ -1,0 +1,28 @@
+{
+  "round": 24,
+  "checkpoint": "results/_local/fada_t2/v0/dagger/round24/checkpoint.pt",
+  "rerank_episodes": 16,
+  "rerank": {
+    "round24": {
+      "successes": 16,
+      "per_mode": {
+        "mode_0": 1.0,
+        "mode_1": 1.0
+      }
+    },
+    "round23": {
+      "successes": 16,
+      "per_mode": {
+        "mode_0": 1.0,
+        "mode_1": 1.0
+      }
+    },
+    "round22": {
+      "successes": 16,
+      "per_mode": {
+        "mode_0": 1.0,
+        "mode_1": 1.0
+      }
+    }
+  }
+}

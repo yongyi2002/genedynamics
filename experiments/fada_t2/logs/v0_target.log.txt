@@ -1,0 +1,39 @@
+01:20:36 run=v0 stages=['adapt', 'evaluate', 'logs'] output=results/_local/fada_t2/v0
+01:20:36 action decoder: None
+01:20:46 [logs] xarm7 nominal 30s: 4 trajectories, 1500 controls
+01:21:07 [logs] xarm7 nominal 60s: 9 trajectories, 3000 controls
+01:21:47 [logs] xarm7 nominal 120s: 16 trajectories, 6000 controls
+01:21:58 [logs] xarm7 shifted 30s: 4 trajectories, 1500 controls
+01:22:18 [logs] xarm7 shifted 60s: 5 trajectories, 3000 controls
+01:23:01 [logs] xarm7 shifted 120s: 9 trajectories, 6000 controls
+01:24:20 [adapt] nominal_30s_full: 1480 windows, planner_frozen=True, 78.6s, last={'update': 1000, 'loss': 1.854480433394201e-05, 'steps': 1.0, 'idm_action_loss': 1.854480433394201e-05, 'idm_action_loss_unweighted': 0.001528825145214796}
+01:25:58 [adapt] nominal_30s_lora: 1480 windows, planner_frozen=True, 97.5s, last={'update': 1000, 'loss': 2.9350991098908707e-05, 'steps': 1.0, 'idm_action_loss': 2.9350991098908707e-05, 'idm_action_loss_unweighted': 0.0012753366027027369}
+01:27:14 [adapt] nominal_60s_full: 2955 windows, planner_frozen=True, 76.0s, last={'update': 1000, 'loss': 3.891269079758786e-05, 'steps': 1.0, 'idm_action_loss': 3.891269079758786e-05, 'idm_action_loss_unweighted': 0.0017455312190577388}
+01:28:51 [adapt] nominal_60s_lora: 2955 windows, planner_frozen=True, 96.9s, last={'update': 1000, 'loss': 2.347003828617744e-05, 'steps': 1.0, 'idm_action_loss': 2.347003828617744e-05, 'idm_action_loss_unweighted': 0.0016408341471105814}
+01:30:05 [adapt] nominal_120s_full: 5920 windows, planner_frozen=True, 74.5s, last={'update': 1000, 'loss': 2.893966666306369e-05, 'steps': 1.0, 'idm_action_loss': 2.893966666306369e-05, 'idm_action_loss_unweighted': 0.002003579633310437}
+01:31:41 [adapt] nominal_120s_lora: 5920 windows, planner_frozen=True, 95.6s, last={'update': 1000, 'loss': 4.289530625101179e-05, 'steps': 1.0, 'idm_action_loss': 4.289530625101179e-05, 'idm_action_loss_unweighted': 0.0015154576394706964}
+01:32:57 [adapt] shifted_30s_full: 1480 windows, planner_frozen=True, 75.7s, last={'update': 1000, 'loss': 3.318208837299608e-05, 'steps': 1.0, 'idm_action_loss': 3.318208837299608e-05, 'idm_action_loss_unweighted': 0.0012860533315688372}
+01:34:34 [adapt] shifted_30s_lora: 1480 windows, planner_frozen=True, 97.1s, last={'update': 1000, 'loss': 8.647260256111622e-05, 'steps': 1.0, 'idm_action_loss': 8.647260256111622e-05, 'idm_action_loss_unweighted': 0.0011181854642927647}
+01:35:47 [adapt] shifted_60s_full: 2975 windows, planner_frozen=True, 72.7s, last={'update': 1000, 'loss': 3.4656390198506415e-05, 'steps': 1.0, 'idm_action_loss': 3.4656390198506415e-05, 'idm_action_loss_unweighted': 0.0013837445294484496}
+01:37:26 [adapt] shifted_60s_lora: 2975 windows, planner_frozen=True, 99.7s, last={'update': 1000, 'loss': 0.0001812668633647263, 'steps': 1.0, 'idm_action_loss': 0.0001812668633647263, 'idm_action_loss_unweighted': 0.0012725659180432558}
+01:38:44 [adapt] shifted_120s_full: 5955 windows, planner_frozen=True, 77.4s, last={'update': 1000, 'loss': 9.76337178144604e-05, 'steps': 1.0, 'idm_action_loss': 9.76337178144604e-05, 'idm_action_loss_unweighted': 0.0017089698230847716}
+01:40:28 [adapt] shifted_120s_lora: 5955 windows, planner_frozen=True, 104.3s, last={'update': 1000, 'loss': 0.00011593798262765631, 'steps': 1.0, 'idm_action_loss': 0.00011593798262765631, 'idm_action_loss_unweighted': 0.0012846363242715597}
+01:49:30 [evaluate] xarm7 nominal  teacher (scripted, no adaptation)    0/32 {'overforce': 32} {}
+01:49:30 [evaluate] xarm7 nominal  guide_wrench_projection (scripted)   16/32 {'overforce': 16, 'success': 16} {}
+01:49:30 [evaluate] xarm7 nominal  FADA source student, 0 s             0/32 {'overforce': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+01:49:30 [evaluate] xarm7 nominal  FADA full, 30 s                      0/32 {'overforce': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+01:49:30 [evaluate] xarm7 nominal  FADA lora, 30 s                      0/32 {'overforce': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+01:49:30 [evaluate] xarm7 nominal  FADA full, 60 s                      0/32 {'overforce': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+01:49:30 [evaluate] xarm7 nominal  FADA lora, 60 s                      0/32 {'overforce': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+01:49:30 [evaluate] xarm7 nominal  FADA full, 120 s                     0/32 {'overforce': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+01:49:30 [evaluate] xarm7 nominal  FADA lora, 120 s                     0/32 {'overforce': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+02:06:20 [evaluate] xarm7 shifted  teacher (scripted, no adaptation)    0/32 {'timeout': 31, 'overforce': 1} {}
+02:06:20 [evaluate] xarm7 shifted  guide_wrench_projection (scripted)   0/32 {'timeout': 32} {}
+02:06:20 [evaluate] xarm7 shifted  FADA source student, 0 s             0/32 {'overforce': 30, 'timeout': 2} {'mode_0': 0.0, 'mode_1': 0.0}
+02:06:20 [evaluate] xarm7 shifted  FADA full, 30 s                      0/32 {'overforce': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+02:06:20 [evaluate] xarm7 shifted  FADA lora, 30 s                      0/32 {'overforce': 31, 'timeout': 1} {'mode_0': 0.0, 'mode_1': 0.0}
+02:06:20 [evaluate] xarm7 shifted  FADA full, 60 s                      0/32 {'overforce': 28, 'timeout': 4} {'mode_0': 0.0, 'mode_1': 0.0}
+02:06:20 [evaluate] xarm7 shifted  FADA lora, 60 s                      0/32 {'overforce': 29, 'timeout': 3} {'mode_0': 0.0, 'mode_1': 0.0}
+02:06:20 [evaluate] xarm7 shifted  FADA full, 120 s                     0/32 {'overforce': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+02:06:20 [evaluate] xarm7 shifted  FADA lora, 120 s                     0/32 {'overforce': 31, 'timeout': 1} {'mode_0': 0.0, 'mode_1': 0.0}
+02:06:20 done

@@ -1,0 +1,285 @@
+{
+  "episodes": [
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000000,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000000/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000001,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000001/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000002,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000002/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000003,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000003/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000004,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000004/episode.npz",
+      "success": false,
+      "outcomes": {
+        "guide_contact_loss": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000005,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000005/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000006,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000006/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000007,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000007/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000008,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000008/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000009,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000009/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000010,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000010/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 0,
+      "seed": 22000011,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode0_seed22000011/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000100,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000100/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000101,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000101/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000102,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000102/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000103,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000103/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000104,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000104/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000105,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000105/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000106,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000106/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000107,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000107/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000108,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000108/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000109,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000109/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000110,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000110/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "train",
+      "mode": 1,
+      "seed": 22000111,
+      "path": "results/_local/fada_t2/v0/teacher/train/mode1_seed22000111/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "val",
+      "mode": 0,
+      "seed": 22100000,
+      "path": "results/_local/fada_t2/v0/teacher/val/mode0_seed22100000/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "val",
+      "mode": 0,
+      "seed": 22100001,
+      "path": "results/_local/fada_t2/v0/teacher/val/mode0_seed22100001/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "val",
+      "mode": 1,
+      "seed": 22100100,
+      "path": "results/_local/fada_t2/v0/teacher/val/mode1_seed22100100/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "split": "val",
+      "mode": 1,
+      "seed": 22100101,
+      "path": "results/_local/fada_t2/v0/teacher/val/mode1_seed22100101/episode.npz",
+      "success": true,
+      "outcomes": {
+        "success": 1
+      }
+    }
+  ],
+  "train_success": 0.9583333333333334
+}

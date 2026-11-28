@@ -1,0 +1,132 @@
+{
+  "teacher_probability": 0.0,
+  "episodes": [
+    {
+      "seed": 22215000,
+      "mode": 0,
+      "labels": 79,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "seed": 22215001,
+      "mode": 1,
+      "labels": 39,
+      "outcomes": {
+        "overforce": 1
+      }
+    },
+    {
+      "seed": 22215002,
+      "mode": 0,
+      "labels": 85,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "seed": 22215003,
+      "mode": 1,
+      "labels": 93,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "seed": 22215004,
+      "mode": 0,
+      "labels": 84,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "seed": 22215005,
+      "mode": 1,
+      "labels": 36,
+      "outcomes": {
+        "overforce": 1
+      }
+    },
+    {
+      "seed": 22215006,
+      "mode": 0,
+      "labels": 85,
+      "outcomes": {
+        "success": 1
+      }
+    },
+    {
+      "seed": 22215007,
+      "mode": 1,
+      "labels": 93,
+      "outcomes": {
+        "success": 1
+      }
+    }
+  ],
+  "total_shadow_labels": 11327,
+  "curve": [
+    {
+      "update": 250,
+      "idm_action_loss": 4.4687512854579836e-05,
+      "planner_via_idm_action_loss": 0.00011932802590308711,
+      "planner_observation_loss": 0.0006438833079300821,
+      "planner_total_loss": 0.00018371635815128684
+    },
+    {
+      "update": 500,
+      "idm_action_loss": 3.908147118636407e-05,
+      "planner_via_idm_action_loss": 8.72824530233629e-05,
+      "planner_observation_loss": 0.0006925007328391075,
+      "planner_total_loss": 0.00015653253649361432
+    },
+    {
+      "update": 750,
+      "idm_action_loss": 2.9282864488777705e-05,
+      "planner_via_idm_action_loss": 8.004946721484885e-05,
+      "planner_observation_loss": 0.0006419165292754769,
+      "planner_total_loss": 0.00014424111577682197
+    },
+    {
+      "update": 1000,
+      "idm_action_loss": 4.2627056245692074e-05,
+      "planner_via_idm_action_loss": 5.259875615593046e-05,
+      "planner_observation_loss": 0.0005418386426754296,
+      "planner_total_loss": 0.00010678262333385646
+    },
+    {
+      "update": 1250,
+      "idm_action_loss": 4.530576188699342e-05,
+      "planner_via_idm_action_loss": 6.210431456565857e-05,
+      "planner_observation_loss": 0.0004760737356264144,
+      "planner_total_loss": 0.00010971169103868306
+    },
+    {
+      "update": 1500,
+      "idm_action_loss": 4.115198316867463e-05,
+      "planner_via_idm_action_loss": 6.485449557658285e-05,
+      "planner_observation_loss": 0.0006402066210284829,
+      "planner_total_loss": 0.00012887516641058028
+    },
+    {
+      "update": 1750,
+      "idm_action_loss": 3.684048351715319e-05,
+      "planner_via_idm_action_loss": 7.465334056178108e-05,
+      "planner_observation_loss": 0.0006240386283025146,
+      "planner_total_loss": 0.0001370572135783732
+    },
+    {
+      "update": 2000,
+      "idm_action_loss": 0.00015702334349043667,
+      "planner_via_idm_action_loss": 4.392989649204537e-05,
+      "planner_observation_loss": 0.00048486830200999975,
+      "planner_total_loss": 9.241672523785383e-05
+    }
+  ],
+  "selection_successes": 8,
+  "selection_outcomes": {
+    "success": 8
+  }
+}

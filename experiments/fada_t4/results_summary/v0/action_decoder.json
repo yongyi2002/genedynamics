@@ -1,0 +1,8 @@
+{
+  "kind": "source_gap_off_deadzone",
+  "values_N": [
+    0.0,
+    5.0
+  ],
+  "threshold_N": 2.5
+}

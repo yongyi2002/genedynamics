@@ -1,0 +1,39 @@
+01:35:10 run=v0 stages=['adapt', 'evaluate', 'logs'] output=results/_local/fada_t4/v0
+01:35:10 action decoder: {'kind': 'source_gap_off_deadzone', 'values_N': [0.0, 5.0], 'threshold_N': 2.5}
+01:35:26 [logs] go2_z1 nominal 30s: 2 trajectories, 1500 controls
+01:35:58 [logs] go2_z1 nominal 60s: 4 trajectories, 3000 controls
+01:37:02 [logs] go2_z1 nominal 120s: 8 trajectories, 6000 controls
+01:37:17 [logs] go2_z1 shifted 30s: 2 trajectories, 1500 controls
+01:37:46 [logs] go2_z1 shifted 60s: 4 trajectories, 3000 controls
+01:38:47 [logs] go2_z1 shifted 120s: 8 trajectories, 6000 controls
+01:40:00 [adapt] nominal_30s_full: 1490 windows, planner_frozen=True, 72.4s, last={'update': 1000, 'loss': 0.00010065660171676427, 'steps': 1.0, 'idm_action_loss': 0.00010065660171676427, 'idm_action_loss_unweighted': 0.005204079672694206}
+01:41:18 [adapt] nominal_30s_lora: 1490 windows, planner_frozen=True, 78.9s, last={'update': 1000, 'loss': 0.00015504687326028943, 'steps': 1.0, 'idm_action_loss': 0.00015504687326028943, 'idm_action_loss_unweighted': 0.013742310926318169}
+01:42:18 [adapt] nominal_60s_full: 2980 windows, planner_frozen=True, 59.4s, last={'update': 1000, 'loss': 0.00010065660171676427, 'steps': 1.0, 'idm_action_loss': 0.00010065660171676427, 'idm_action_loss_unweighted': 0.005204079672694206}
+01:43:38 [adapt] nominal_60s_lora: 2980 windows, planner_frozen=True, 80.4s, last={'update': 1000, 'loss': 0.00015504687326028943, 'steps': 1.0, 'idm_action_loss': 0.00015504687326028943, 'idm_action_loss_unweighted': 0.013742310926318169}
+01:44:48 [adapt] nominal_120s_full: 5960 windows, planner_frozen=True, 70.0s, last={'update': 1000, 'loss': 0.00010065660171676427, 'steps': 1.0, 'idm_action_loss': 0.00010065660171676427, 'idm_action_loss_unweighted': 0.005204079672694206}
+01:46:17 [adapt] nominal_120s_lora: 5960 windows, planner_frozen=True, 88.7s, last={'update': 1000, 'loss': 0.00015504687326028943, 'steps': 1.0, 'idm_action_loss': 0.00015504687326028943, 'idm_action_loss_unweighted': 0.013742310926318169}
+01:47:28 [adapt] shifted_30s_full: 1490 windows, planner_frozen=True, 70.8s, last={'update': 1000, 'loss': 8.962690480984747e-05, 'steps': 1.0, 'idm_action_loss': 8.962690480984747e-05, 'idm_action_loss_unweighted': 0.002978212432935834}
+01:48:57 [adapt] shifted_30s_lora: 1490 windows, planner_frozen=True, 89.2s, last={'update': 1000, 'loss': 0.0002632565447129309, 'steps': 1.0, 'idm_action_loss': 0.0002632565447129309, 'idm_action_loss_unweighted': 0.0053914072923362255}
+01:50:03 [adapt] shifted_60s_full: 2980 windows, planner_frozen=True, 65.6s, last={'update': 1000, 'loss': 8.962690480984747e-05, 'steps': 1.0, 'idm_action_loss': 8.962690480984747e-05, 'idm_action_loss_unweighted': 0.002978212432935834}
+01:51:19 [adapt] shifted_60s_lora: 2980 windows, planner_frozen=True, 76.7s, last={'update': 1000, 'loss': 0.0002632565447129309, 'steps': 1.0, 'idm_action_loss': 0.0002632565447129309, 'idm_action_loss_unweighted': 0.0053914072923362255}
+01:52:21 [adapt] shifted_120s_full: 5960 windows, planner_frozen=True, 61.1s, last={'update': 1000, 'loss': 8.962690480984747e-05, 'steps': 1.0, 'idm_action_loss': 8.962690480984747e-05, 'idm_action_loss_unweighted': 0.002978212432935834}
+01:53:37 [adapt] shifted_120s_lora: 5960 windows, planner_frozen=True, 76.9s, last={'update': 1000, 'loss': 0.0002632565447129309, 'steps': 1.0, 'idm_action_loss': 0.0002632565447129309, 'idm_action_loss_unweighted': 0.0053914072923362255}
+02:18:48 [evaluate] go2_z1 nominal  teacher (scripted, no adaptation)    16/32 {'mode_mismatch': 16, 'success': 16} {}
+02:18:48 [evaluate] go2_z1 nominal  mating_feedback (scripted)           32/32 {'success': 32} {}
+02:18:48 [evaluate] go2_z1 nominal  FADA source student, 0 s             0/32 {'timeout': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+02:18:48 [evaluate] go2_z1 nominal  FADA full, 30 s                      0/32 {'overforce': 16, 'timeout': 16} {'mode_0': 0.0, 'mode_1': 0.0}
+02:18:48 [evaluate] go2_z1 nominal  FADA lora, 30 s                      0/32 {'mode_mismatch': 16, 'overforce': 16} {'mode_0': 0.0, 'mode_1': 0.0}
+02:18:48 [evaluate] go2_z1 nominal  FADA full, 60 s                      0/32 {'overforce': 16, 'timeout': 16} {'mode_0': 0.0, 'mode_1': 0.0}
+02:18:48 [evaluate] go2_z1 nominal  FADA lora, 60 s                      0/32 {'mode_mismatch': 16, 'overforce': 16} {'mode_0': 0.0, 'mode_1': 0.0}
+02:18:48 [evaluate] go2_z1 nominal  FADA full, 120 s                     0/32 {'overforce': 16, 'timeout': 16} {'mode_0': 0.0, 'mode_1': 0.0}
+02:18:48 [evaluate] go2_z1 nominal  FADA lora, 120 s                     0/32 {'mode_mismatch': 16, 'overforce': 16} {'mode_0': 0.0, 'mode_1': 0.0}
+02:44:47 [evaluate] go2_z1 shifted  teacher (scripted, no adaptation)    16/32 {'mode_mismatch': 16, 'success': 16} {}
+02:44:47 [evaluate] go2_z1 shifted  mating_feedback (scripted)           32/32 {'success': 32} {}
+02:44:47 [evaluate] go2_z1 shifted  FADA source student, 0 s             0/32 {'timeout': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+02:44:47 [evaluate] go2_z1 shifted  FADA full, 30 s                      0/32 {'timeout': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+02:44:47 [evaluate] go2_z1 shifted  FADA lora, 30 s                      0/32 {'overforce': 16, 'timeout': 16} {'mode_0': 0.0, 'mode_1': 0.0}
+02:44:47 [evaluate] go2_z1 shifted  FADA full, 60 s                      0/32 {'timeout': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+02:44:47 [evaluate] go2_z1 shifted  FADA lora, 60 s                      0/32 {'overforce': 16, 'timeout': 16} {'mode_0': 0.0, 'mode_1': 0.0}
+02:44:47 [evaluate] go2_z1 shifted  FADA full, 120 s                     0/32 {'timeout': 32} {'mode_0': 0.0, 'mode_1': 0.0}
+02:44:47 [evaluate] go2_z1 shifted  FADA lora, 120 s                     0/32 {'overforce': 16, 'timeout': 16} {'mode_0': 0.0, 'mode_1': 0.0}
+02:44:47 done

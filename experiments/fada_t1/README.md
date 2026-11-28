@@ -15,7 +15,7 @@ into one self-contained pipeline. Only T1 was run. Nothing outside
 
 | Path | Content |
 |---|---|
-| `run_fada_t1.py` | The pipeline: teacher, bc, dagger, heldout, source, logs, adapt, evaluate |
+| `run_fada_t1.py` | The pipeline: teacher, bc, dagger, heldout, source, logs, adapt, evaluate. Task hooks (results root, reference controller, action decoder) are replaced by `experiments/fada_t3/run_fada_t3.py` |
 | `visualize.py` | GIF replays and TCP path plots for saved episodes |
 | `diagnostics/` | Failure analysis scripts used for the xArm7 results below |
 | `mac_cpu/` | macOS arm64 CPU environment setup and a smoke test |

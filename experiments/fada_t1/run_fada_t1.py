@@ -71,21 +71,64 @@ MEMORY = "generic"
 # commands, as a fraction of the action bound, held for BLOG_NOISE_HOLD control ticks.
 BLOG_NOISE, BLOG_NOISE_HOLD = 0.0, 10
 
+# Task hooks. The defaults are the T1 setup; experiments/fada_t3/run_fada_t3.py
+# replaces them (and TASK, SEEDS, teacher_factory) to run the same pipeline on T3.
+RESULTS_ROOT = Path("results/_local/fada_t1")
+REFERENCE_NAME = "obstacle_feedback (scripted)"
+TARGET_ROBOT = "xarm7"
+
+
+def reference_policy(task, mode):
+    """Scripted target-side reference controller reported next to FADA."""
+    return PublicObstacleFeedbackPolicy(task.spec, modes=[mode])
+
+
+def noise_bounds(task):
+    """Action bounds that scale the diagnostic B-log exploration noise."""
+    from genedynamics.tasks.transfer.controllers.obstacle_feedback import OBSTACLE_BOUNDS
+    return OBSTACLE_BOUNDS
+
+
+# Policy-owned action decoder stored in every checkpoint (see bind_source_action in
+# genedynamics/solvers/single/fada/learning/source_training.py). None keeps the
+# continuous 13-D action (T1). ACTION_DECODER_FACTORY(root) builds it from the
+# teacher bank once the teacher stage exists.
+ACTION_DECODER = None
+ACTION_DECODER_FACTORY = None
+
+
+def with_decoder(checkpoint):
+    if ACTION_DECODER is not None:
+        checkpoint.setdefault("genedynamics_task_adapter", {})["action_decoder"] = dict(ACTION_DECODER)
+    return checkpoint
+
 
 def memory_factory():
-    if MEMORY != "knownbody":
-        return None
-    from genedynamics.tasks.transfer.controllers.fada.obstacle import obstacle_body_memory
-    return obstacle_body_memory
+    """Public controller memory for the 67-D command chart.
+
+    guide_observation.public_memory returns the frozen PublicControllerMemory for T1/T3,
+    GuidePublicMemory for T2 and the T3 recovery memory for T4.
+    """
+    if MEMORY == "knownbody":
+        from genedynamics.tasks.transfer.controllers.fada.obstacle import obstacle_body_memory
+        return obstacle_body_memory
+    from genedynamics.tasks.transfer.guide_observation import public_memory
+    return public_memory
+
+
+def context_sequence_factory():
+    if MEMORY == "knownbody":
+        from genedynamics.tasks.transfer.controllers.fada.obstacle import body_context_sequence
+        return body_context_sequence
+    from genedynamics.tasks.transfer.guide_observation import context_sequence
+    return context_sequence
 
 
 def with_context(row, public_rows_or_arrays, mode, spec):
     """Append the public controller-memory sequence to a trajectory's command chart."""
     if CONTEXT != "memory":
         return row
-    from genedynamics.tasks.transfer.observation import context_sequence
-    if MEMORY == "knownbody":
-        from genedynamics.tasks.transfer.controllers.fada.obstacle import body_context_sequence as context_sequence
+    context_sequence = context_sequence_factory()
     arrays = public_rows_or_arrays
     if isinstance(arrays, list):
         arrays = {key: np.concatenate([p[key] for p in arrays]) for key in arrays[0]}
@@ -238,7 +281,7 @@ def stage_bc(root, args):
     curve = train_updates(trainer, offline, [], args.bc_updates, args.batch_size, 0.0, "bc")
     out.mkdir(parents=True, exist_ok=True)
     torch.save(trainer.get_training_state(), out / "training_state.pt")
-    checkpoint = trainer.checkpoint()
+    checkpoint = with_decoder(trainer.checkpoint())
     torch.save(checkpoint, out / "checkpoint.pt")
     write_json(out / "summary.json", dict(windows=len(offline), episodes=len(rows), curve=curve))
     return checkpoint
@@ -287,6 +330,7 @@ def stage_dagger(root, args):
             trainer.restore_training_state(torch.load(round_dir / "training_state.pt", weights_only=False))
             shadows = torch.load(round_dir / "shadows.pt", weights_only=False)
             continue
+        # collect_full_dagger takes the continuous checkpoint and attaches student_decoder itself.
         checkpoint = trainer.checkpoint()
         beta = float(probabilities[round_index - 1])
         episodes = []
@@ -297,7 +341,9 @@ def stage_dagger(root, args):
             _, labels, report = collect_full_dagger(
                 TASK, checkpoint, seed=seed, mode=mode, teacher_probability=beta,
                 output=round_dir / "episodes" / f"mode{mode}_seed{seed}", device="cpu", guard=no_guard,
-                teacher_factory=teacher_factory)
+                teacher_factory=teacher_factory, student_decoder=ACTION_DECODER,
+                memory_factory=memory_factory() if CONTEXT == "memory" else None,
+                context_sequence_factory=context_sequence_factory() if CONTEXT == "memory" else None)
             shadows.extend(labels)
             outcome = report["evaluation"]["outcomes"]
             episodes.append(dict(seed=seed, mode=mode, labels=len(labels), outcomes=outcome))
@@ -308,7 +354,7 @@ def stage_dagger(root, args):
         round_dir.mkdir(parents=True, exist_ok=True)
         torch.save(shadows, round_dir / "shadows.pt")
         torch.save(trainer.get_training_state(), round_dir / "training_state.pt")
-        round_checkpoint = trainer.checkpoint()
+        round_checkpoint = with_decoder(trainer.checkpoint())
         torch.save(round_checkpoint, round_dir / "checkpoint.pt")
         # Closed-loop check on held-out selection seeds (never the source/target test seeds).
         seeds, modes = eval_seeds(SEEDS["select"], args.select_episodes)
@@ -367,7 +413,7 @@ def stage_heldout(root, args):
 
 def link_parent_run(root, parent_name, rounds):
     """Reuse the parent run's teacher data, BC model and first `rounds` DAgger rounds."""
-    parent = (Path("results/_local/fada_t1") / parent_name).resolve()
+    parent = (RESULTS_ROOT / parent_name).resolve()
     links = [("teacher", parent / "teacher"), ("bc", parent / "bc")]
     links += [(f"dagger/round{r}", parent / "dagger" / f"round{r}") for r in range(1, rounds + 1)]
     for rel, target in links:
@@ -406,7 +452,7 @@ def rollout_scripted(kind, robot, mechanism, seeds, modes):
             act = teacher_factory(task, mode).act
             get = task.observe
         else:
-            policy = PublicObstacleFeedbackPolicy(task.spec, modes=[mode])
+            policy = reference_policy(task, mode)
             act, get = policy.act, task.observe
         while task.state.status[0] == 0:
             task.step(act(get()))
@@ -428,7 +474,7 @@ def stage_source(root, args, checkpoint):
     seeds, modes = eval_seeds(SEEDS["source_eval"], args.eval_episodes)
     result = dict(
         fada_student=rollout_policy(checkpoint, "panda", SOURCE_MECH, seeds, modes),
-        bc_only=rollout_policy(torch.load(root / "bc" / "checkpoint.pt", weights_only=False),
+        bc_only=rollout_policy(with_decoder(torch.load(root / "bc" / "checkpoint.pt", weights_only=False)),
                                "panda", SOURCE_MECH, seeds, modes),
         teacher=rollout_scripted("teacher", "panda", SOURCE_MECH, seeds, modes),
     )
@@ -458,7 +504,7 @@ def collect_records_with_memory(task, checkpoint, *, seconds, seed):
         policy.reset()
         return [task.observe()], []
 
-    from genedynamics.tasks.transfer.controllers.obstacle_feedback import OBSTACLE_BOUNDS
+    bounds = noise_bounds(task)
     noise_rng = np.random.default_rng(seed)
     noise = np.zeros(13, dtype=np.float32)
     public_rows, actions = start(seed, mode)
@@ -466,8 +512,8 @@ def collect_records_with_memory(task, checkpoint, *, seconds, seed):
         action = policy.act(portable_history(task))[0]
         if BLOG_NOISE > 0:
             if control % BLOG_NOISE_HOLD == 0:
-                noise[:6] = noise_rng.normal(0.0, BLOG_NOISE, 6) * OBSTACLE_BOUNDS[:6]
-            action = np.clip(action + noise, -OBSTACLE_BOUNDS, OBSTACLE_BOUNDS).astype(np.float32)
+                noise[:6] = noise_rng.normal(0.0, BLOG_NOISE, 6) * bounds[:6]
+            action = np.clip(action + noise, -bounds, bounds).astype(np.float32)
         result = task.step(action)
         actions.append(action.copy())
         public_rows.append(result.observation)
@@ -499,7 +545,7 @@ def stage_logs(root, args, checkpoint):
     for mech_index, (mech_name, mechanism) in enumerate(TARGET_MECHS.items()):
         for budget in BUDGETS:
             seed = SEEDS["logs"] + 10000 * mech_index + 100 * budget
-            task = instantiate_task(TASK, robot="xarm7", mechanism_spec=mechanism, seed=seed, history_len=HISTORY)
+            task = instantiate_task(TASK, robot=TARGET_ROBOT, mechanism_spec=mechanism, seed=seed, history_len=HISTORY)
             if CONTEXT == "memory":
                 records, audit = collect_records_with_memory(task, checkpoint, seconds=float(budget), seed=seed)
             else:
@@ -510,7 +556,7 @@ def stage_logs(root, args, checkpoint):
             summary[f"{mech_name}_{budget}s"] = dict(seed=seed, trajectories=len(records),
                                                      controls=int(sum(len(r.actions) for r in records)),
                                                      audit=audit)
-            log(f"[logs] xarm7 {mech_name} {budget}s: {len(records)} trajectories, "
+            log(f"[logs] {TARGET_ROBOT} {mech_name} {budget}s: {len(records)} trajectories, "
                 f"{summary[f'{mech_name}_{budget}s']['controls']} controls")
     write_json(done, summary)
     return summary
@@ -560,16 +606,16 @@ def stage_evaluate(root, args, checkpoint):
     table = {}
     for mech_name, mechanism in TARGET_MECHS.items():
         rows = {
-            "teacher (scripted, no adaptation)": rollout_scripted("teacher", "xarm7", mechanism, seeds, modes),
-            "obstacle_feedback (scripted)": rollout_scripted("feedback", "xarm7", mechanism, seeds, modes),
-            "FADA source student, 0 s": rollout_policy(checkpoint, "xarm7", mechanism, seeds, modes),
+            "teacher (scripted, no adaptation)": rollout_scripted("teacher", TARGET_ROBOT, mechanism, seeds, modes),
+            REFERENCE_NAME: rollout_scripted("feedback", TARGET_ROBOT, mechanism, seeds, modes),
+            "FADA source student, 0 s": rollout_policy(checkpoint, TARGET_ROBOT, mechanism, seeds, modes),
         }
         for budget in BUDGETS:
             for method in METHODS:
                 ckpt = torch.load(root / "adapt" / f"{mech_name}_{budget}s_{method}" / "checkpoint.pt", weights_only=False)
-                rows[f"FADA {method}, {budget} s"] = rollout_policy(ckpt, "xarm7", mechanism, seeds, modes)
+                rows[f"FADA {method}, {budget} s"] = rollout_policy(ckpt, TARGET_ROBOT, mechanism, seeds, modes)
         for name, row in rows.items():
-            log(f"[evaluate] xarm7 {mech_name:8s} {name:36s} {row['successes']}/{row['requested_episodes']} "
+            log(f"[evaluate] {TARGET_ROBOT} {mech_name:8s} {name:36s} {row['successes']}/{row['requested_episodes']} "
                 f"{row['outcomes']} {per_mode(row)}")
         table[mech_name] = {name: dict(successes=row["successes"], requested=row["requested_episodes"],
                                        outcomes=row["outcomes"], per_mode=per_mode(row))
@@ -624,7 +670,7 @@ def main():
     MEMORY = args.memory
     BLOG_NOISE, BLOG_NOISE_HOLD = args.blog_noise, args.blog_noise_hold
 
-    root = Path("results/_local/fada_t1") / args.run
+    root = RESULTS_ROOT / args.run
     root.mkdir(parents=True, exist_ok=True)
     write_json(root / "args.json", vars(args))
     wanted = {"teacher", "bc", "dagger", "heldout", "source", "logs", "adapt", "evaluate"} \
@@ -636,6 +682,11 @@ def main():
     if "teacher" in wanted:
         summary = stage_teacher(root, args)
         log(f"[teacher] train success rate {summary['train_success']:.2f}")
+    global ACTION_DECODER
+    if ACTION_DECODER_FACTORY is not None and (root / "teacher" / "summary.json").exists():
+        ACTION_DECODER = ACTION_DECODER_FACTORY(root)
+        write_json(root / "action_decoder.json", ACTION_DECODER)
+        log(f"action decoder: {ACTION_DECODER}")
     if "bc" in wanted:
         stage_bc(root, args)
     checkpoint = None
