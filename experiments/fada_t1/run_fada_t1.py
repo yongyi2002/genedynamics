@@ -188,6 +188,11 @@ def collect_teacher(task_seed, mode, output):
     return save_source_episode(output, task, public, actions, mode=mode, role="source_teacher")
 
 
+def teacher_mode_stride(per_mode):
+    """Seed offset between the two modes: 100 as before, wider when a mode needs more than 100 seeds."""
+    return 100 if per_mode <= 100 else 10000
+
+
 def stage_teacher(root, args):
     done = root / "teacher" / "summary.json"
     if done.exists():
@@ -195,9 +200,11 @@ def stage_teacher(root, args):
     rows = []
     for split, base, per_mode in (("train", SEEDS["teacher"], args.teacher_per_mode),
                                   ("val", SEEDS["teacher_val"], args.teacher_val_per_mode)):
+        if per_mode > 10000:
+            raise ValueError("teacher_per_mode above 10000 would reach the next seed block")
         for mode in (0, 1):
             for index in range(per_mode):
-                seed = base + 100 * mode + index
+                seed = base + teacher_mode_stride(per_mode) * mode + index
                 out = root / "teacher" / split / f"mode{mode}_seed{seed}"
                 _, report = collect_teacher(seed, mode, out)
                 outcome = report["evaluation"]["outcomes"]

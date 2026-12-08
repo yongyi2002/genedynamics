@@ -1,3 +1,7 @@
+> Current handoff (2026-12-08): see [shared-base status](fada_shared_base/HANDOFF.md)
+> for unified reevaluations, missing controls, and the validated experimental
+> interface. Historical tables below do not isolate transfer-module effects.
+
 # Local FADA baseline, four tasks
 
 A local macOS CPU rebuild of the FADA baseline (frozen Planner, IDM adaptation
@@ -35,10 +39,18 @@ precision or force gate rather than far from the goal:
 - T3: stalls in alignment several millimeters from the keyway (0.7 mm envelope clearance).
 - T4: reaches insertion and stops about 4 mm above the goal height (2 mm tolerance).
 
+## ICDT under the same protocol (T1 only)
+
+Hector's archived T1 ICDT actors (`ours_gated_v2`, 8 instances) were run with
+the same xArm7 seeds, cells and episode count (`icdt_t1/`): every instance is
+32/32 in both cells, against 0/32 for FADA. The ICDT base path controller
+alone (no learned residual) is also 32/32, so this T1 success comparison cannot isolate the contribution of learned transport. ICDT for T2 to T4
+was not available.
+
 ## Caveats
 
 - This is a local recipe, not the frozen configuration under `configs/`.
 - T3 and T4 use the repository's `source_gap_off_deadzone` force decoder (see `fada_t3/README.md`).
 - T4's shifted cell keeps unit servo gain, and T4 on Go2+Z1 has about two distinct initial conditions per cell (see `fada_t4/README.md`).
 - T2's shifted cell is failed by every tested method, so it does not separate FADA from scripted control.
-- No ICDT or task-only run was made under this same local protocol.
+- ICDT was run under this protocol for T1 only; no task_only policies were available.

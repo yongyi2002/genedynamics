@@ -144,6 +144,42 @@ class Workcell:
     manifest: dict
 
 
+def convex_box_collision_xml(root, original_model):
+    """Use identical eight-vertex convex boxes, bypassing analytic box-box contacts.
+
+    Preserve explicit body inertias from the primitive model; mesh compiler
+    principal-axis/float rounding must not change the robot's mass properties.
+    Names, pose, margins, friction, masks and collision tolerances are unchanged.
+    """
+    from itertools import product
+    assets = root.find('asset')
+    if assets is None:
+        assets = ET.SubElement(root, 'asset')
+    for body in root.iter('body'):
+        name = body.get('name')
+        if not name or body.find('inertial') is not None:
+            continue
+        bid = original_model.body(name).id
+        if original_model.body_mass[bid] > 0:
+            ET.SubElement(body, 'inertial', pos=_vec(original_model.body_ipos[bid]),
+                          quat=_vec(original_model.body_iquat[bid]),
+                          mass=str(original_model.body_mass[bid]),
+                          diaginertia=_vec(original_model.body_inertia[bid]))
+    converted = []
+    for index, geom in enumerate(root.iter('geom')):
+        if geom.get('type') != 'box':
+            continue
+        size = np.asarray(geom.get('size').split(), dtype=float)
+        vertices = np.asarray(list(product((-1., 1.), repeat=3))) * size
+        name = f'convex_box_collision_{index}'
+        ET.SubElement(assets, 'mesh', name=name, vertex=_vec(vertices.ravel()), inertia='exact')
+        geom.set('type', 'mesh')
+        geom.set('mesh', name)
+        geom.attrib.pop('size')
+        converted.append(geom.get('name'))
+    return converted
+
+
 def build_workcell(task, mechanism, *, validate_scene=True):
     profile = {"panda":panda_profile,"xarm7":xarm7_profile,"ur5e":ur5e_profile}[task.robot]()
     root_dir = Path(__file__).resolve().parents[5]
@@ -307,6 +343,11 @@ def build_workcell(task, mechanism, *, validate_scene=True):
                       ctrlrange=f"{-limit} {limit}", forcerange=f"{-limit} {limit}")
     xml = ET.tostring(root, encoding="unicode")
     model = mujoco.MjModel.from_xml_string(xml)
+    converted_boxes = []
+    if task.box_collision_mode == 'convex_mesh':
+        converted_boxes = convex_box_collision_xml(root, model)
+        xml = ET.tostring(root, encoding="unicode")
+        model = mujoco.MjModel.from_xml_string(xml)
     binding = RobotBinding.from_mujoco_model(profile, model)
     sid = binding.element_ids["tool_mount"]
     start_seed = (UR5E_OBSTACLE_START_IK_SEED if task.robot == "ur5e" else
@@ -331,6 +372,8 @@ def build_workcell(task, mechanism, *, validate_scene=True):
                             for name, pos, size, mass in tool_geoms) / nominal_masses[tid]
     manifest = {"task": ENVIRONMENT_NAME, "config": asdict(task), "mechanism": asdict(mechanism),
                 "mujoco_version": mujoco.__version__,
+                "box_collision_mode": task.box_collision_mode,
+                "convex_box_geoms": converted_boxes,
                 "model_sha256": hashlib.sha256(xml.encode()).hexdigest(),
                 "collision_geometry": "native-mesh enclosing capsules; Panda links 1/4 use AABBs (conservative)",
                 "self_collision_exclusion": "chain distance <=2; tool mounting links 5,6,7",

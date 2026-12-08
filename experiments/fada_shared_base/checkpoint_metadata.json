@@ -1,0 +1,107 @@
+{
+  "icdt_policy": {
+    "version": "public-T1-T2-actual-request-local-transport-v1",
+    "response_spec": {
+      "history_len": 4,
+      "horizon": 10,
+      "maximum_joints": 32,
+      "hidden": [
+        128,
+        128
+      ],
+      "members": 3,
+      "learning_rate": 0.0003
+    },
+    "transport_spec": {
+      "residual_scale": 0.025,
+      "hidden": [
+        128,
+        128
+      ],
+      "learning_rate": 0.0003,
+      "response_weight": 1.0,
+      "change_weight": 0.01,
+      "risk_weight": 1.0
+    },
+    "private_state": false,
+    "stochastic_noise": false,
+    "source_force_off_threshold_N": 0.1
+  },
+  "icdt_response": {
+    "version": "public-issued-T1-T2-response-v1",
+    "spec": {
+      "history_len": 4,
+      "horizon": 10,
+      "maximum_joints": 32,
+      "hidden": [
+        128,
+        128
+      ],
+      "members": 3,
+      "learning_rate": 0.0003
+    },
+    "private_state": false,
+    "command_chart": "features remaincommonSI/.08/.4; T1Box.12/.6,acceleration.6/3,force0;T2originalcontactBox/limiter/enablebit. Explicittaskonehot, nohidden delayqueue",
+    "output_semantics": "20Dcontrol-rate publicobservable response, notsubstep safety"
+  },
+  "icdt_policy_keys": [
+    "version",
+    "response_spec",
+    "transport_spec",
+    "state_dict",
+    "private_state",
+    "stochastic_noise",
+    "source_force_off_threshold_N"
+  ],
+  "icdt_response_keys": [
+    "version",
+    "spec",
+    "state_dict",
+    "private_state",
+    "command_chart",
+    "output_semantics"
+  ],
+  "known_body_path": [
+    0.5678590883444584,
+    0.6581064010126911,
+    0.6270149599348386,
+    0.6097529670246064
+  ],
+  "maximum_query_distance": 5,
+  "fada_cfg": {
+    "future_static_dims": [
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+    ],
+    "obs_dim": 56,
+    "act_dim": 13,
+    "cmd_dim": 67,
+    "history_len": 30,
+    "pred_horizon": 6,
+    "planner_d_model": 128,
+    "planner_nhead": 4,
+    "planner_num_layers": 3,
+    "planner_dim_feedforward": 512,
+    "planner_dropout": 0.1,
+    "planner_use_learned_positional_encoding": false,
+    "planner_use_action_history": false,
+    "planner_predict_delta": true,
+    "idm_d_model": 128,
+    "idm_nhead": 4,
+    "idm_encoder_num_layers": 3,
+    "idm_decoder_num_layers": 2,
+    "idm_dim_feedforward": 512,
+    "idm_dropout": 0.1,
+    "idm_use_learned_positional_encoding": false,
+    "idm_use_current_command_for_history": false
+  },
+  "fada_normalization": {
+    "io_enabled": true
+  },
+  "fada_source_sha256": "3a7752653d0b9d661ca7f2d8b11f4d15f6c725304d52195d67592511912a2312"
+}

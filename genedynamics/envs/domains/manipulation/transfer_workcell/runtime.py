@@ -11,6 +11,8 @@ class TransferWorkcell:
         self.execution = execution or ExecutionSpec()
         self.task = task or ObstacleTransferConfig()
         self.skill = skill or SkillSpec()
+        if self.task.box_collision_mode != "analytic" and self.execution.physics_backend != "mujoco":
+            raise NotImplementedError("convex mesh box collision requires MuJoCo")
         self.mechanism = mechanism if mechanism is not None else MechanismSpec(payload_mass=self.task.nominal_payload_mass)
         if any(value.delay_steps > self.task.max_delay_steps for value in mechanism_specs(self.mechanism)):
             raise ValueError("mechanism delay exceeds declared ring-buffer capacity")

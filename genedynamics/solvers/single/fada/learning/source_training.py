@@ -16,6 +16,7 @@ import numpy as np
 import torch
 
 from genedynamics.envs.adapters.transfer_task import instantiate_task
+from genedynamics.learning.datasets.transfer.chart import chart_width, require_active_chart
 from genedynamics.solvers.single.fada import FADASolver
 from .task_training import (TaskTrajectory, TaskWindowDataset, load_source_trajectory, project_trajectory,
                             task_action_bounds, portable_history, portable_observation, bounded_task_action)
@@ -176,12 +177,20 @@ def bind_source_action(task, action, codec):
     return value
 
 
+# Command charts that append a memory-factory context to the 14-D goal/mode command:
+# 67 = 14 + 53-D public controller memory; 88 = 67 + 21-D joint-conditioned interface
+# (experiments/fada_native/joint_interface.py). The memory factory supplies the context.
+SHARED_CONTEXT_COMMAND_DIMS = frozenset({67, 88})
+
+
 class SourceTaskPolicy:
     """Task-bound FADA proposals with the checkpoint's explicit action decoder."""
     def __init__(self, checkpoint, *, task, device="cpu", memory_factory=None):
         self.task = task
-        if checkpoint["cfg"]["obs_dim"] != 35 or task.history_len != checkpoint["cfg"]["history_len"]:
-            raise ValueError("task-bound FADA requires the checkpoint35D physical view and matching public history length")
+        # Checkpoints without an observation_chart are task_v0 (35-D), as before.
+        chart = require_active_chart(checkpoint)
+        if checkpoint["cfg"]["obs_dim"] != chart_width(chart["name"]) or task.history_len != checkpoint["cfg"]["history_len"]:
+            raise ValueError("task-bound FADA requires the checkpoint's declared physical view and matching public history length")
         self.decoder = deepcopy(checkpoint.get("genedynamics_task_adapter", {}).get("action_decoder", {"kind": "continuous13D"}))
         if self.decoder.get("kind") != "continuous13D" and task.spec.family != "contact":
             raise ValueError("force decoder requires the declared contact task action contract")
@@ -190,9 +199,11 @@ class SourceTaskPolicy:
         self.solver = FADASolver.from_checkpoint(checkpoint, device=device, task_action_binding=True)
         self.public_memory = None
         self.memory_factory = memory_factory
-        self.shared_context = checkpoint["cfg"]["cmd_dim"] == 67
-        if checkpoint["cfg"]["cmd_dim"] not in {14, 67}:
+        self.shared_context = checkpoint["cfg"]["cmd_dim"] in SHARED_CONTEXT_COMMAND_DIMS
+        if checkpoint["cfg"]["cmd_dim"] != 14 and not self.shared_context:
             raise ValueError("unsupported source command chart")
+        if checkpoint["cfg"]["cmd_dim"] != 67 and self.shared_context and memory_factory is None:
+            raise ValueError("this command chart needs its explicit memory factory")
 
     @classmethod
     def from_checkpoint(cls, checkpoint, *, task, device="cpu", memory_factory=None):
@@ -225,7 +236,7 @@ def _json(value):
 def save_source_episode(output, task, public_rows, actions, *, mode, role, extras=None):
     """Retain every attempted source episode, including all failures/partial rows."""
     output = Path(output); output.mkdir(parents=True, exist_ok=False)
-    obs = np.concatenate([portable_observation(row) for row in public_rows])
+    obs = np.concatenate([portable_observation(row, spec=task.spec) for row in public_rows])
     previous = np.concatenate([row["previous_action"] for row in public_rows]).astype(np.float32)
     command = np.concatenate([np.concatenate((row["goal_position"], row["goal_rotation"].reshape(1, 9),
         np.eye(2, dtype=np.float32)[mode][None]), axis=-1) for row in public_rows]).astype(np.float32)
@@ -314,7 +325,10 @@ def collect_full_dagger(task_name, checkpoint, *, seed, mode, teacher_probabilit
     horizon = checkpoint["cfg"]["pred_horizon"]
     phases = []
     from genedynamics.tasks.transfer.observation import PublicControllerMemory, context_sequence
-    observer = (memory_factory or PublicControllerMemory)(task.spec, [mode]) if checkpoint["cfg"]["cmd_dim"] == 67 else None
+    shared = checkpoint["cfg"]["cmd_dim"] in SHARED_CONTEXT_COMMAND_DIMS
+    if shared and checkpoint["cfg"]["cmd_dim"] != 67 and (memory_factory is None or context_sequence_factory is None):
+        raise ValueError("this command chart needs its explicit memory and context factories")
+    observer = (memory_factory or PublicControllerMemory)(task.spec, [mode]) if shared else None
     def student_history():
         value = portable_history(task)
         if observer is not None:
@@ -333,7 +347,7 @@ def collect_full_dagger(task_name, checkpoint, *, seed, mode, teacher_probabilit
                     if branch.state.status[0] != 0: break
                     guard()
                     action = expert.act(branch.observe()); result = branch.step(action)
-                    future.append(portable_observation(result.observation)[0]); expert_actions.append(action)
+                    future.append(portable_observation(result.observation, spec=task.spec)[0]); expert_actions.append(action)
             finally:
                 # Recover suffixes from the physical ledger, even if interrupted
                 # after step() but before appending a training-array row.

@@ -122,11 +122,14 @@ class FADABackendTorch:
             planner_use_action_history=bool(cfg.get("planner_use_action_history", False)),
             idm_use_current_command_for_history=bool(cfg.get("idm_use_current_command_for_history", False)),
             planner_predict_delta=bool(cfg.get("planner_predict_delta", False)),
+            future_static_dims=tuple(cfg.get("future_static_dims", ())),
         )
         # Match native evaluator's preservation of rollout RNG while initializing
         # layers whose values will immediately be replaced by checkpoint weights.
-        cuda_devices = list(range(torch.cuda.device_count())) if torch.cuda.is_available() else []
-        with torch.random.fork_rng(devices=cuda_devices):
+        # The model is built on CPU, so only the CPU generator is consumed here. Forking the
+        # CUDA generators as well would create a CUDA context on every visible GPU, also in
+        # CPU-only rollout processes.
+        with torch.random.fork_rng(devices=[]):
             model = PlannerIDMPolicy(**params)
         planner, idm = payload.get("planner_state_dict"), payload.get("idm_state_dict")
         if isinstance(planner, Mapping) and isinstance(idm, Mapping):

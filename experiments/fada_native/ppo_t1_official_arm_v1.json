@@ -1,0 +1,173 @@
+{
+  "schema": "t1-ppo-official-arm-recipe-v1",
+  "upstream": "290b3a9c5c0ebe2e9851b61350617544be05e9bc",
+  "task": "full_T1",
+  "robot": "panda",
+  "ppo": {
+    "envs": 16,
+    "steps": 24,
+    "epochs": 8,
+    "minibatches": 4,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "clip": 0.2,
+    "entropy": 0.01,
+    "lr": 1e-05,
+    "weight_decay": 0.001,
+    "grad_clip": 1.0,
+    "desired_kl": 0.01,
+    "seed": 7,
+    "seed_base": 100000000,
+    "source_dynamics": "moderate",
+    "hidden": [
+      512,
+      256,
+      128
+    ],
+    "reward_version": "legacy_v1",
+    "minibatch_order": "official_reuse",
+    "box_collision_mode": "convex_mesh"
+  },
+  "task_config": {
+    "robot": "panda",
+    "physics_dt": 0.002,
+    "control_dt": 0.02,
+    "start_position": [
+      0.38,
+      -0.12,
+      0.55
+    ],
+    "goal_position": [
+      0.64,
+      0.08,
+      0.55
+    ],
+    "goal_yaw": 0.15,
+    "reset_joint_noise": 0.002,
+    "nominal_payload_mass": 0.5,
+    "max_delay_steps": 4,
+    "position_tolerance": 0.005,
+    "orientation_tolerance": 0.05235987755982989,
+    "hold_seconds": 0.3,
+    "timeout_seconds": 10.0,
+    "joint_speed_limit": 2.5,
+    "contact_margin": 0.005,
+    "collision_tolerance": 1e-05,
+    "box_collision_mode": "convex_mesh",
+    "scene_profile": "dual_route",
+    "aperture_plane_x": 0.52,
+    "aperture_center_y": -0.12,
+    "aperture_center_z": 0.48,
+    "aperture_half_width": 0.085,
+    "aperture_half_height": 0.03,
+    "aperture_frame_thickness": 0.015,
+    "aperture_exit_zone": [
+      0.58,
+      0.66
+    ],
+    "aperture_brake_speed": 0.012,
+    "aperture_alignment_tolerance": 0.06981317007977318,
+    "second_aperture_plane_y": -0.02,
+    "second_aperture_center_x": 0.6,
+    "second_aperture_center_z": 0.48,
+    "second_aperture_half_width": 0.052,
+    "second_aperture_half_height": 0.03,
+    "reorientation_zone_x": [
+      0.575,
+      0.625
+    ],
+    "reorientation_zone_y": [
+      -0.11,
+      -0.055
+    ],
+    "sequential_exit_zone_y": [
+      0.065,
+      0.125
+    ]
+  },
+  "skill_config": {
+    "horizon": 10,
+    "linear_speed": 0.12,
+    "angular_speed": 0.6,
+    "log_stiffness_limit": 1.0,
+    "linear_acceleration": 0.6,
+    "angular_acceleration": 3.0,
+    "log_stiffness_rate": 4.0,
+    "reference_stiffness": [
+      800.0,
+      800.0,
+      800.0,
+      60.0,
+      60.0,
+      60.0
+    ]
+  },
+  "action_interface": "12 learned active coordinates: TCP linear/angular velocity and 6 log stiffness; force fixed zero",
+  "release_scope": "training recipe frozen; execution budget not scheduled",
+  "execution": {
+    "enabled": false,
+    "iterations": null,
+    "requires_explicit_total_iterations": true
+  },
+  "qualification": {
+    "min_episodes": 32,
+    "balanced_modes": true,
+    "min_success_rate_each_mode": 0.9,
+    "require_observed_mode_match": true
+  },
+  "declared_adaptations": [
+    "MuJoCo Panda task and full-route reward",
+    "task/proprioception/privileged source dynamics observations",
+    "shared TCP velocity and log-stiffness action interface",
+    "finite observed deadline terminal; no timeout bootstrap",
+    "episode starts at age zero",
+    "reduced environment/data scale",
+    "versioned equivalent-mesh collision correction"
+  ],
+  "runtime_code_sha256": "064bbfbda77c3e279f7dd66d7adde8386e44ab88082c9d9d57b853a627c81659",
+  "observation_dimension": 82,
+  "active_action_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "action_lower": [
+    -0.11999999731779099,
+    -0.11999999731779099,
+    -0.11999999731779099,
+    -0.6000000238418579,
+    -0.6000000238418579,
+    -0.6000000238418579,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    0.0
+  ],
+  "action_upper": [
+    0.11999999731779099,
+    0.11999999731779099,
+    0.11999999731779099,
+    0.6000000238418579,
+    0.6000000238418579,
+    0.6000000238418579,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0
+  ]
+}

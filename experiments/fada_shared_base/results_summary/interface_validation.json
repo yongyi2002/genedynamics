@@ -1,0 +1,150 @@
+{
+  "no_training": true,
+  "optimizer_steps": 0,
+  "no_aws": true,
+  "scope": "Interface prefixes only; not a task-success evaluation or trained ICDT comparison",
+  "episodes": 8,
+  "controls": 320,
+  "max_absolute_action_error": 0.0,
+  "cases": [
+    {
+      "case": "panda_nominal_mode0",
+      "controls": 40,
+      "bitwise_action_parity": true,
+      "raw_sha256": "72aed6a31e7cf9e2443307b82cd7ef7b9156b91a854b9acc20986342a57747c5",
+      "fada_windows": 35,
+      "icdt_windows": 31,
+      "chart_independent": true,
+      "reset_replay_exact": true
+    },
+    {
+      "case": "panda_nominal_mode1",
+      "controls": 40,
+      "bitwise_action_parity": true,
+      "raw_sha256": "69498c1d194ba94687291e464ea1bd18af660edbc6f4d28c642597f324232e7e",
+      "fada_windows": 35,
+      "icdt_windows": 31,
+      "chart_independent": true,
+      "reset_replay_exact": true
+    },
+    {
+      "case": "panda_shifted_mode0",
+      "controls": 40,
+      "bitwise_action_parity": true,
+      "raw_sha256": "114060936088a62d6d30d5e9726147a21f1adb2e95fc70bb0e1cf4055b424766",
+      "fada_windows": 35,
+      "icdt_windows": 31,
+      "chart_independent": true,
+      "reset_replay_exact": true
+    },
+    {
+      "case": "panda_shifted_mode1",
+      "controls": 40,
+      "bitwise_action_parity": true,
+      "raw_sha256": "2853e7912725722f0a76881723c477d0af4a5edda5785323671c7975a48c053a",
+      "fada_windows": 35,
+      "icdt_windows": 31,
+      "chart_independent": true,
+      "reset_replay_exact": true
+    },
+    {
+      "case": "xarm7_nominal_mode0",
+      "controls": 40,
+      "bitwise_action_parity": true,
+      "raw_sha256": "33e6faaff3a8082d7b76056b571263a3b6d9db101ebe45eb699e907c38a53b2a",
+      "fada_windows": 35,
+      "icdt_windows": 31,
+      "chart_independent": true,
+      "reset_replay_exact": true
+    },
+    {
+      "case": "xarm7_nominal_mode1",
+      "controls": 40,
+      "bitwise_action_parity": true,
+      "raw_sha256": "8fb09882a6f3801ecf87538075fd99c806784384fea45ba287e8e19e6834cbc6",
+      "fada_windows": 35,
+      "icdt_windows": 31,
+      "chart_independent": true,
+      "reset_replay_exact": true
+    },
+    {
+      "case": "xarm7_shifted_mode0",
+      "controls": 40,
+      "bitwise_action_parity": true,
+      "raw_sha256": "268cc4ca1f554f68b3c433c9cffb281a95e5e30049385d77b82b8c8686f5caec",
+      "fada_windows": 35,
+      "icdt_windows": 31,
+      "chart_independent": true,
+      "reset_replay_exact": true
+    },
+    {
+      "case": "xarm7_shifted_mode1",
+      "controls": 40,
+      "bitwise_action_parity": true,
+      "raw_sha256": "b2dfe266150f86c17329478a54e81bb690236758261f700140f2188509a7ede2",
+      "fada_windows": 35,
+      "icdt_windows": 31,
+      "chart_independent": true,
+      "reset_replay_exact": true
+    }
+  ],
+  "fada_windows": 280,
+  "icdt_windows": 248,
+  "correction_checks": [
+    {
+      "robot": "panda",
+      "mode": 0,
+      "zero_residual_exact": true,
+      "source_fallback_exact": true
+    },
+    {
+      "robot": "panda",
+      "mode": 1,
+      "zero_residual_exact": true,
+      "source_fallback_exact": true
+    },
+    {
+      "robot": "panda",
+      "mode": 0,
+      "zero_residual_exact": true,
+      "source_fallback_exact": true
+    },
+    {
+      "robot": "panda",
+      "mode": 1,
+      "zero_residual_exact": true,
+      "source_fallback_exact": true
+    },
+    {
+      "robot": "xarm7",
+      "mode": 0,
+      "zero_residual_exact": true,
+      "source_fallback_exact": true
+    },
+    {
+      "robot": "xarm7",
+      "mode": 1,
+      "zero_residual_exact": true,
+      "source_fallback_exact": true
+    },
+    {
+      "robot": "xarm7",
+      "mode": 0,
+      "zero_residual_exact": true,
+      "source_fallback_exact": true
+    },
+    {
+      "robot": "xarm7",
+      "mode": 1,
+      "zero_residual_exact": true,
+      "source_fallback_exact": true
+    }
+  ],
+  "checkpoint_sha256": "3a7752653d0b9d661ca7f2d8b11f4d15f6c725304d52195d67592511912a2312",
+  "checkpoint_unchanged": true,
+  "raw_data_saved": true,
+  "source_bank_protocol": "t1-fada-base-public-memory-v1",
+  "negative_schema_checks": true,
+  "nonzero_correction_fixture": true,
+  "future_label_causality": true
+}

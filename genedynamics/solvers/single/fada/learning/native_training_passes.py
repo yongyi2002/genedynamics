@@ -474,6 +474,10 @@ class NativeTrainingPasses:
                 teacher_forcing_ratio=teacher_forcing_ratio,
                 detach_override=detach_override,
             )
+            # Binding-constant entries (task_joint_v1 joint validity mask) come from the clean
+            # current frame, before time-step masking; a no-op for models without them.
+            if getattr(self.student_policy, "future_static_dims", ()):
+                idm_future_obs = self.student_policy.fix_static_future(idm_future_obs, ref_obs)
         # Apply future obs noise + masking to IDM input (after teacher forcing resolution)
         if augment:
             idm_future_obs = self._apply_obs_noise(idm_future_obs)

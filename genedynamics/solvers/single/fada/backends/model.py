@@ -387,8 +387,15 @@ class PlannerIDMPolicy(nn.Module):
         idm_use_learned_positional_encoding: bool = False,
         idm_use_current_command_for_history: bool = False,
         planner_predict_delta: bool = False,
+        future_static_dims: tuple[int, ...] | list[int] | None = None,
     ) -> None:
         super().__init__()
+        # Observation entries that are binding constants (e.g. the task_joint_v1 joint
+        # validity mask). Planner futures take them from the current frame before the
+        # IDM reads them; empty by default, which leaves every existing model unchanged.
+        self.future_static_dims = tuple(int(d) for d in (future_static_dims or ()))
+        if any(d < 0 or d >= int(obs_dim) for d in self.future_static_dims):
+            raise ValueError("future_static_dims must index the observation")
         self.obs_dim = int(obs_dim)
         self.act_dim = int(act_dim)
         self.cmd_dim = int(cmd_dim)
@@ -464,6 +471,7 @@ class PlannerIDMPolicy(nn.Module):
             planner_future_obs = planner_raw_output + ref_obs.unsqueeze(1)
         else:
             planner_future_obs = planner_raw_output
+        planner_future_obs = self.fix_static_future(planner_future_obs, history_obs[:, -1, :])
         idm_future_obs = future_obs_override if future_obs_override is not None else planner_future_obs
         if future_obs_override is None and detach_planner_future_obs:
             idm_future_obs = idm_future_obs.detach()
@@ -482,6 +490,19 @@ class PlannerIDMPolicy(nn.Module):
         if not return_obs:
             return pred_actions
         return pred_actions, planner_future_obs
+
+    def fix_static_future(self, future_obs: torch.Tensor, current_obs: torch.Tensor) -> torch.Tensor:
+        """Write binding-constant entries of the current frame into a predicted future.
+
+        future_obs: (B, K, D); current_obs: (B, D), the clean current observation.
+        A no-op when future_static_dims is empty.
+        """
+        if not self.future_static_dims:
+            return future_obs
+        dims = list(self.future_static_dims)
+        fixed = future_obs.clone()
+        fixed[..., dims] = current_obs[:, None, dims].to(fixed.dtype).expand(-1, fixed.shape[1], -1)
+        return fixed
 
     def predict_idm_actions(
         self,

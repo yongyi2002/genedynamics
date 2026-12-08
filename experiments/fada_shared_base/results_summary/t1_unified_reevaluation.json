@@ -1,0 +1,242 @@
+[
+  {
+    "id": "panda_nominal_script",
+    "robot": "panda",
+    "mechanism": "nominal",
+    "kind": "script",
+    "seed_base": 21700000,
+    "episodes": 32,
+    "successes": 32,
+    "per_mode": {
+      "0": 16,
+      "1": 16
+    },
+    "outcomes": {
+      "success": 32
+    },
+    "controls": 12832
+  },
+  {
+    "id": "panda_nominal_fada_source",
+    "robot": "panda",
+    "mechanism": "nominal",
+    "kind": "fada_source",
+    "seed_base": 21700000,
+    "episodes": 32,
+    "successes": 32,
+    "per_mode": {
+      "0": 16,
+      "1": 16
+    },
+    "outcomes": {
+      "success": 32
+    },
+    "controls": 13251
+  },
+  {
+    "id": "panda_shifted_script",
+    "robot": "panda",
+    "mechanism": "shifted",
+    "kind": "script",
+    "seed_base": 21650000,
+    "episodes": 32,
+    "successes": 16,
+    "per_mode": {
+      "0": 0,
+      "1": 16
+    },
+    "outcomes": {
+      "timeout": 16,
+      "success": 16
+    },
+    "controls": 15376
+  },
+  {
+    "id": "panda_shifted_fada_source",
+    "robot": "panda",
+    "mechanism": "shifted",
+    "kind": "fada_source",
+    "seed_base": 21650000,
+    "episodes": 32,
+    "successes": 16,
+    "per_mode": {
+      "0": 0,
+      "1": 16
+    },
+    "outcomes": {
+      "timeout": 16,
+      "success": 16
+    },
+    "controls": 15541
+  },
+  {
+    "id": "xarm7_nominal_path_base",
+    "robot": "xarm7",
+    "mechanism": "nominal",
+    "kind": "path_base",
+    "seed_base": 21500000,
+    "episodes": 32,
+    "successes": 32,
+    "per_mode": {
+      "0": 16,
+      "1": 16
+    },
+    "outcomes": {
+      "success": 32
+    },
+    "controls": 11534
+  },
+  {
+    "id": "xarm7_nominal_icdt",
+    "robot": "xarm7",
+    "mechanism": "nominal",
+    "kind": "icdt",
+    "seed_base": 21500000,
+    "episodes": 32,
+    "successes": 32,
+    "per_mode": {
+      "0": 16,
+      "1": 16
+    },
+    "outcomes": {
+      "success": 32
+    },
+    "controls": 11471
+  },
+  {
+    "id": "xarm7_nominal_fada_source",
+    "robot": "xarm7",
+    "mechanism": "nominal",
+    "kind": "fada_source",
+    "seed_base": 21500000,
+    "episodes": 32,
+    "successes": 0,
+    "per_mode": {
+      "0": 0,
+      "1": 0
+    },
+    "outcomes": {
+      "timeout": 32
+    },
+    "controls": 16000
+  },
+  {
+    "id": "xarm7_nominal_fada_lora",
+    "robot": "xarm7",
+    "mechanism": "nominal",
+    "kind": "fada_lora",
+    "seed_base": 21500000,
+    "episodes": 32,
+    "successes": 0,
+    "per_mode": {
+      "0": 0,
+      "1": 0
+    },
+    "outcomes": {
+      "timeout": 32
+    },
+    "controls": 16000
+  },
+  {
+    "id": "xarm7_nominal_fada_full",
+    "robot": "xarm7",
+    "mechanism": "nominal",
+    "kind": "fada_full",
+    "seed_base": 21500000,
+    "episodes": 32,
+    "successes": 0,
+    "per_mode": {
+      "0": 0,
+      "1": 0
+    },
+    "outcomes": {
+      "timeout": 32
+    },
+    "controls": 16000
+  },
+  {
+    "id": "xarm7_shifted_path_base",
+    "robot": "xarm7",
+    "mechanism": "shifted",
+    "kind": "path_base",
+    "seed_base": 21500000,
+    "episodes": 32,
+    "successes": 32,
+    "per_mode": {
+      "0": 16,
+      "1": 16
+    },
+    "outcomes": {
+      "success": 32
+    },
+    "controls": 13497
+  },
+  {
+    "id": "xarm7_shifted_icdt",
+    "robot": "xarm7",
+    "mechanism": "shifted",
+    "kind": "icdt",
+    "seed_base": 21500000,
+    "episodes": 32,
+    "successes": 32,
+    "per_mode": {
+      "0": 16,
+      "1": 16
+    },
+    "outcomes": {
+      "success": 32
+    },
+    "controls": 13387
+  },
+  {
+    "id": "xarm7_shifted_fada_source",
+    "robot": "xarm7",
+    "mechanism": "shifted",
+    "kind": "fada_source",
+    "seed_base": 21500000,
+    "episodes": 32,
+    "successes": 0,
+    "per_mode": {
+      "0": 0,
+      "1": 0
+    },
+    "outcomes": {
+      "timeout": 32
+    },
+    "controls": 16000
+  },
+  {
+    "id": "xarm7_shifted_fada_lora",
+    "robot": "xarm7",
+    "mechanism": "shifted",
+    "kind": "fada_lora",
+    "seed_base": 21500000,
+    "episodes": 32,
+    "successes": 0,
+    "per_mode": {
+      "0": 0,
+      "1": 0
+    },
+    "outcomes": {
+      "timeout": 32
+    },
+    "controls": 16000
+  },
+  {
+    "id": "xarm7_shifted_fada_full",
+    "robot": "xarm7",
+    "mechanism": "shifted",
+    "kind": "fada_full",
+    "seed_base": 21500000,
+    "episodes": 32,
+    "successes": 0,
+    "per_mode": {
+      "0": 0,
+      "1": 0
+    },
+    "outcomes": {
+      "timeout": 32
+    },
+    "controls": 16000
+  }
+]

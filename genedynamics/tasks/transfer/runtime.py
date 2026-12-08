@@ -86,6 +86,7 @@ class ObstacleTransferConfig:
     joint_speed_limit: float = 2.5
     contact_margin: float = 0.005
     collision_tolerance: float = 1e-5
+    box_collision_mode: str = "analytic"
     scene_profile: str = "dual_route"
     aperture_plane_x: float = 0.52
     aperture_center_y: float = -0.12
@@ -122,6 +123,8 @@ class ObstacleTransferConfig:
             raise ValueError("reset_joint_noise must be finite and nonnegative")
         if not math.isfinite(self.goal_yaw) or not math.isfinite(self.collision_tolerance) or self.collision_tolerance < 0:
             raise ValueError("invalid yaw/collision tolerance")
+        if self.box_collision_mode not in {"analytic", "convex_mesh"}:
+            raise ValueError("unsupported box collision mode")
         if self.scene_profile not in {
                 "dual_route", "aperture_brake_v1",
                 "sequential_aperture_reorientation_v1"}:

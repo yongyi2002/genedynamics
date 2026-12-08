@@ -18,9 +18,16 @@ from genedynamics.solvers.single.fada import FADASolver
 from genedynamics.solvers.single.fada.backends.model import PlannerIDMPolicy
 from genedynamics.learning.checkpoints.torch import capture_rng_state, restore_rng_state, to_cpu
 from genedynamics.learning.datasets.transfer.chart import (
+    CHART_WIDTHS,
+    JOINT_MASK_SLICE,
     LEGACY_TO_PHYSICAL_COLUMNS,
     PORTABLE_FIELDS,
     PUBLIC_CHART_VERSION,
+    TASK_JOINT_V1,
+    TASK_V0,
+    active_observation_chart,
+    chart_metadata,
+    joint_entries,
     portable_observation,
 )
 from .data import Trajectory, TrajectoryWindowDataset
@@ -71,8 +78,16 @@ def project_trajectory(row, task):
 def portable_history(task):
     value = task.fada_observation()
     public = task.observe()
-    drop = public["joint_position"].shape[-1] + public["joint_velocity"].shape[-1]
-    value["history_obs"] = value["history_obs"][..., drop:][..., LEGACY_TO_PHYSICAL_COLUMNS]
+    n_position = public["joint_position"].shape[-1]
+    drop = n_position + public["joint_velocity"].shape[-1]
+    raw = value["history_obs"]
+    value["history_obs"] = raw[..., drop:][..., LEGACY_TO_PHYSICAL_COLUMNS]
+    if active_observation_chart() == TASK_JOINT_V1:
+        # The environment history buffer starts with raw joint positions and velocities
+        # (FLAT_FIELDS order); frames before the episode start are zero and invalid.
+        joints = joint_entries(raw[..., :n_position], raw[..., n_position:drop], task.spec)
+        joints = joints * np.asarray(value["history_valid_mask"], dtype=np.float32)[..., None]
+        value["history_obs"] = np.concatenate((value["history_obs"], joints), axis=-1).astype(np.float32)
     return value
 
 
@@ -178,7 +193,14 @@ def load_source_trajectory(path, *, mode):
 
 
 def released_model_config(obs_dim, *, history_len=30, pred_horizon=6, cmd_dim=14):
-    return dict(obs_dim=int(obs_dim), act_dim=13, cmd_dim=int(cmd_dim), history_len=int(history_len), pred_horizon=int(pred_horizon),
+    extra = {}
+    if active_observation_chart() == TASK_JOINT_V1:
+        if obs_dim != CHART_WIDTHS[TASK_JOINT_V1]:
+            raise ValueError(f"obs_dim {obs_dim} does not match the active chart {TASK_JOINT_V1!r}")
+        # Joint validity entries are binding constants: planner futures take them from
+        # the current frame before the IDM reads them (SPEC_task_joint_v1 Section 1.4).
+        extra["future_static_dims"] = list(range(JOINT_MASK_SLICE.start, JOINT_MASK_SLICE.stop))
+    return dict(**extra,obs_dim=int(obs_dim), act_dim=13, cmd_dim=int(cmd_dim), history_len=int(history_len), pred_horizon=int(pred_horizon),
                 planner_d_model=128, planner_nhead=4, planner_num_layers=3, planner_dim_feedforward=512,
                 planner_dropout=.1, planner_use_learned_positional_encoding=False, planner_use_action_history=False,
                 planner_predict_delta=True, idm_d_model=128, idm_nhead=4, idm_encoder_num_layers=3, idm_decoder_num_layers=2,
@@ -199,7 +221,9 @@ def source_statistics(trajectories, *, task):
     action_mean = (low + high) / 2
     action_scale = (high - low) / 2
     action_scale[action_scale == 0] = 1.
-    mean = np.zeros(35, dtype=np.float32); scale = np.ones(35, dtype=np.float32)
+    # Joint entries of task_joint_v1 are already normalized (mean 0, scale 1).
+    width = CHART_WIDTHS[active_observation_chart()]
+    mean = np.zeros(width, dtype=np.float32); scale = np.ones(width, dtype=np.float32)
     position_scale = .05
     if task.spec.alias == "T1":
         position_scale = max(.05, float(np.linalg.norm(np.asarray(task.config.goal_position)
@@ -287,16 +311,22 @@ class TaskPlannerIDMTrainer:
                 "planner_observation_loss": float(observation_loss.detach().cpu()), "planner_total_loss": float(planner_loss.detach().cpu())}
 
     def checkpoint(self):
+        adapter = {"portable_fields": PORTABLE_FIELDS, "oracle": "public scripted task teacher replaces native PPO oracle",
+                   "source_training": "released IDM TF1 then frozen-IDM planner action TF0; two AdamW optimizers",
+                   "io_normalization": "fixed public physical scales and controller Box; no target-fitted statistics",
+                   "public_chart_version": PUBLIC_CHART_VERSION,
+                   "future_state_excludes": ["actions", "references", "goals", "clock"],
+                   "native_method_qualified": False, "updates": self.steps,
+                   "planner_obs_loss_coef": self.planner_obs_loss_coef}
+        chart = getattr(self, "observation_chart", None)
+        if self.config.get("obs_dim") == CHART_WIDTHS[TASK_JOINT_V1] or chart is not None:
+            # task_v0 checkpoints keep their historical layout; other charts must declare themselves.
+            if chart is None or chart.get("name") != TASK_JOINT_V1:
+                raise ValueError("a task_joint_v1 checkpoint needs its observation_chart description")
+            adapter["observation_chart"] = deepcopy(chart)
         return dict(cfg=deepcopy(self.config), obs_dim=self.config["obs_dim"], act_dim=13, cmd_dim=self.config["cmd_dim"],
                     normalization={"io_enabled": True}, model_state_dict=to_cpu(self.model.state_dict()),
-                    **to_cpu(self.statistics),
-                    genedynamics_task_adapter={"portable_fields": PORTABLE_FIELDS, "oracle": "public scripted task teacher replaces native PPO oracle",
-                                              "source_training": "released IDM TF1 then frozen-IDM planner action TF0; two AdamW optimizers",
-                                              "io_normalization": "fixed public physical scales and controller Box; no target-fitted statistics",
-                                              "public_chart_version": PUBLIC_CHART_VERSION,
-                                              "future_state_excludes": ["actions", "references", "goals", "clock"],
-                                              "native_method_qualified": False, "updates": self.steps,
-                                              "planner_obs_loss_coef": self.planner_obs_loss_coef})
+                    **to_cpu(self.statistics), genedynamics_task_adapter=adapter)
 
     def get_training_state(self):
         return {"checkpoint": self.checkpoint(), "planner_optimizer": to_cpu(self.planner_optimizer.state_dict()),
@@ -362,7 +392,7 @@ def oracle_shadow_dagger(source_task, solver, *, mode, chunks=10, horizon=6, see
                 break
             action = expert.act(shadow.observe())
             result = shadow.step(action)
-            future.append(portable_observation(result.observation)[0]); actions.append(action)
+            future.append(portable_observation(result.observation, spec=source_task.spec)[0]); actions.append(action)
         shadow_calls += shadow.lifetime_accounting["control_steps"]
         shadow_records.append({"physical_suffix_control_steps": shadow.lifetime_accounting["control_steps"],
                                "scope": "inherited source prefix is reused data, not newly executed or a statistical repeat",
@@ -404,7 +434,7 @@ def collect_target_records(task, solver, *, seconds=120., seed=0):
         result = task.step(action)
         actions.append(action.copy()); public_rows.append(result.observation)
         if result.done[0] or control + 1 == target_steps:
-            obs = np.concatenate([portable_observation(row) for row in public_rows])
+            obs = np.concatenate([portable_observation(row, spec=task.spec) for row in public_rows])
             previous = np.concatenate([row["previous_action"] for row in public_rows])
             command = np.concatenate([np.concatenate((row["goal_position"], row["goal_rotation"].reshape(1, 9),
                                                       np.eye(2, dtype=np.float32)[mode][None]), axis=-1) for row in public_rows])

@@ -60,7 +60,7 @@ class NativeRoutedTaskPlannerIDMTrainer(TaskPlannerIDMTrainer,NativeTrainingPass
     def _sample_idm_batches_by_source(self,*,mode):return self._pending['idm_sources'],self._pending['idm_counts']
 
     def step(self,bundle):
-        if bundle['routing_version']!=ROUTING_VERSION or bundle['planner_counts']['online_trajectory'] or set(bundle['idm_sources'])-{'optimal','online','online_trajectory'}:raise ValueError('oracle-only planner/native IDM sources required')
+        if bundle['routing_version']!=ROUTING_VERSION or bundle['planner_counts']['online_trajectory'] or set(bundle['idm_sources'])-{'optimal','suboptimal','suboptimal_expert','online','online_trajectory'}:raise ValueError('oracle-only planner/native IDM sources required')
         self._pending=dict(bundle,planner=self.normalize(bundle['planner']),idm_sources={k:self.normalize(v) for k,v in bundle['idm_sources'].items()})
         try:
             _,counts,metrics=self._train_step_separate_pass(mode=bundle['mode']);self.last_source_counts=counts
